@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Co-opBank Voice Assistant</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="icon" type="image/jpeg" href="/static/img/006-Logo-PNG-FILE-NganHang-CoopBank.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="/static/img/006-Logo-PNG-FILE-NganHang-CoopBank.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    {% include 'background.html' %}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2C1810;
+            font-size: 18px;
+            overflow: hidden;
+        }
+
+        .main-container {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar Menu */
+        .sidebar {
+            width: 20%;
+            min-width: 200px;
+            background: linear-gradient(180deg, rgba(0, 74, 153, 0.3) 0%, rgba(0, 102, 204, 0.3) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 15px;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            position: relative;
+            backdrop-filter: blur(3px);
+        }
+
+        .sidebar-logo {
+            width: 100%;
+            max-width: 150px;
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 1);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar-logo img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .sidebar-menu {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .sidebar-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(0, 74, 153, 0.7) 0%, rgba(0, 102, 204, 0.7) 100%);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0, 74, 153, 0.3);
+        }
+
+        .sidebar-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.9) 0%, rgba(255, 165, 0, 0.9) 100%);
+            border-color: rgba(255, 215, 0, 1);
+            transform: translateY(-2px); /* Giữ translateX khi hover */
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+            color: #000000;
+            font-weight: 700;
+        }
+
+        .sidebar-btn:hover i {
+            color: #000000;
+            transform: scale(1.1);
+        }
+
+        .sidebar-btn:hover span {
+            color: #000000;
+            font-weight: 700;
+        }
+
+        .sidebar-btn i {
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-btn span {
+            font-size: 0.9rem;
+        }
+
+        .sidebar-btn.schedule-btn {
+            background: linear-gradient(135deg, rgba(220, 20, 60, 0.8) 0%, rgba(255, 69, 0, 0.8) 100%);
+            border-color: rgba(220, 20, 60, 0.9);
+            box-shadow: 0 2px 8px rgba(220, 20, 60, 0.3);
+        }
+
+        .sidebar-btn.schedule-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 69, 0, 0.95) 0%, rgba(255, 99, 71, 0.95) 100%);
+            border-color: rgba(255, 69, 0, 1);
+            box-shadow: 0 4px 12px rgba(255, 69, 0, 0.5);
+        }
+
+        .sidebar-btn.evaluation-btn {
+            background: linear-gradient(135deg, rgba(0, 74, 153, 0.8) 0%, rgba(0, 102, 204, 0.8) 100%);
+            border-color: rgba(0, 74, 153, 0.9);
+            box-shadow: 0 2px 8px rgba(0, 74, 153, 0.3);
+        }
+
+        .sidebar-btn.evaluation-btn:hover {
+            background: linear-gradient(135deg, rgba(0, 102, 204, 0.95) 0%, rgba(30, 144, 255, 0.95) 100%);
+            border-color: rgba(0, 102, 204, 1);
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.5);
+        }
+
+        .sidebar-btn.end-btn {
+            margin-top: auto;
+            transform: translateY(-10px); /* Đẩy lên trên và sang phải */
+            background: linear-gradient(135deg, rgba(34, 139, 34, 0.8) 0%, rgba(50, 205, 50, 0.8) 100%);
+            border-color: rgba(34, 139, 34, 0.9);
+            box-shadow: 0 2px 8px rgba(34, 139, 34, 0.3);
+        }
+
+        .sidebar-btn.end-btn:hover {
+            background: linear-gradient(135deg, rgba(50, 205, 50, 0.95) 0%, rgba(144, 238, 144, 0.95) 100%);
+            border-color: rgba(50, 205, 50, 1);
+            box-shadow: 0 4px 12px rgba(50, 205, 50, 0.5);
+            transform: translateY(-12px) translateX(5px); /* Giữ translateX và tăng translateY khi hover */
+        }
+
+        /* Chat Area */
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .chat-area::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .chat-area > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .chat-header {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .chat-header h1 {
+            color: #004a99;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .chat-status {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #004a99;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mute-btn {
+            background: transparent;
+            border: 2px solid #004a99;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #004a99;
+            font-size: 1.2rem;
+        }
+
+        .mute-btn:hover {
+            background: #004a99;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .mute-btn.muted {
+            background: #DC143C;
+            border-color: #DC143C;
+            color: white;
+        }
+
+        .mute-btn.muted:hover {
+            background: #B22222;
+            border-color: #B22222;
+        }
+
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #f8f9fa;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            min-height: 0;
+        }
+
+        .message {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .message.user .message-avatar {
+            background: linear-gradient(45deg, #4682B4, #5F9EA0);
+            color: white;
+        }
+
+        .message.assistant .message-avatar {
+            background: linear-gradient(45deg, #004a99, #0066cc);
+            color: white;
+        }
+
+        .message-content {
+            max-width: 75%;
+            padding: 15px 20px;
+            border-radius: 18px;
+            position: relative;
+            word-wrap: break-word;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(45deg, #4682B4, #5F9EA0);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .message.listening-message .message-content {
+            background: linear-gradient(45deg, #4682B4, #5F9EA0);
+            color: white;
+            border-bottom-right-radius: 5px;
+            border: none;
+            box-shadow: none;
+        }
+        
+        .message.listening-message .message-text {
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+        }
+
+        .message.assistant .message-content {
+            background: white;
+            color: #2C1810;
+            border: 1px solid #e0e0e0;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-text {
+            line-height: 1.5;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .message-time {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            text-align: right;
+        }
+
+        .message.user .message-time {
+            text-align: left;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .empty-chat {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            min-height: 150px;
+        }
+
+        .empty-chat i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #D2691E;
+            opacity: 0.5;
+        }
+
+        .empty-chat p {
+            margin: 8px 0;
+            font-size: 1.3rem;
+        }
+
+        .bottom-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 15px 20px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            flex-shrink: 0;
+            transform: translateY(-30px); /* Đẩy lên trên 1cm (10px) */
+        }
+
+        .btn {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            width: 305px;
+            justify-content: center;
+        }
+
+        .btn i {
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #1E90FF, #4169E1);
+            color: white;
+            border: 2px solid rgba(30, 144, 255, 0.8);
+            box-shadow: 0 8px 20px rgba(30, 144, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #87CEEB, #4682B4);
+            transform: translateY(-3px);
+            border-color: rgba(135, 206, 235, 1);
+            box-shadow: 0 12px 25px rgba(135, 206, 235, 0.5);
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        .btn-primary:hover i {
+            color: #FFFFFF;
+            transform: scale(1.15);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #FF6347, #FF4500);
+            color: white;
+            border: 2px solid rgba(255, 99, 71, 0.8);
+            box-shadow: 0 8px 20px rgba(255, 99, 71, 0.3);
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(45deg, #FFB6C1, #FF69B4);
+            transform: translateY(-3px);
+            border-color: rgba(255, 182, 193, 1);
+            box-shadow: 0 12px 25px rgba(255, 182, 193, 0.5);
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        .btn-danger:hover i {
+            color: #FFFFFF;
+            transform: scale(1.15);
+        }
+
+        .btn-warning {
+            background: linear-gradient(45deg, #FFA500, #FFD700);
+            color: white;
+            border: 2px solid rgba(255, 165, 0, 0.8);
+            box-shadow: 0 8px 20px rgba(255, 165, 0, 0.3);
+        }
+
+        .btn-warning:hover {
+            background: linear-gradient(45deg, #FFE4B5, #FFD700);
+            transform: translateY(-3px);
+            border-color: rgba(255, 228, 181, 1);
+            box-shadow: 0 12px 25px rgba(255, 228, 181, 0.5);
+            color: #000000;
+            font-weight: 700;
+        }
+
+        .btn-warning:hover i {
+            color: #000000;
+            transform: scale(1.15);
+        }
+
+        /* Streaming message styles */
+        .streaming-message .streaming-cursor {
+            animation: blink 1s infinite;
+            color: #004a99;
+            font-weight: bold;
+        }
+
+        .streaming-message .streaming-text {
+            position: relative;
+        }
+
+        /* Thinking message styles */
+        .thinking-message .message-text {
+            font-style: italic;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .thinking-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .thinking-dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .thinking-dots span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #004a99, #0066cc);
+            animation: thinking-bounce 1.4s infinite;
+            box-shadow: 0 2px 4px rgba(0, 74, 153, 0.3);
+        }
+
+        .thinking-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .thinking-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .message.listening-message .thinking-dots span {
+            background: white;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        @keyframes thinking-bounce {
+            0%, 60%, 100% { 
+                transform: translateY(0) scale(1);
+                opacity: 0.7;
+            }
+            30% { 
+                transform: translateY(-8px) scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 1000px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideIn 0.5s ease-out;
+            text-align: center;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-button:hover {
+            color: #004a99 !important;
+        }
+
+        /* Timeout warning modal - đảm bảo hiển thị trên cùng */
+        #timeout-modal {
+            z-index: 9999 !important;
+            position: fixed !important;
+            /* Không set display: none ở đây, để class hidden và active quản lý */
+        }
+
+        #timeout-modal.hidden {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+        }
+
+        /* Hiển thị modal khi có class active - specificity cao nhất */
+        #timeout-modal.active:not(.hidden) {
+            display: flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #004a99;
+            border-radius: 10px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: #003366;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: auto;
+                flex-direction: row;
+                padding: 10px;
+                height: auto;
+            }
+
+            .sidebar-logo {
+                display: none;
+            }
+
+            .sidebar-menu {
+                flex-direction: row;
+                gap: 10px;
+            }
+
+            .sidebar-btn {
+                padding: 10px;
+                flex: 1;
+            }
+
+            .sidebar-btn i {
+                font-size: 1.5rem;
+            }
+
+            .sidebar-btn span {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Sidebar Menu -->
+        <nav class="sidebar">
+            <div class="sidebar-logo">
+                <img src="/static/img/Co-opbank logo-01.png" alt="Co-opBank Logo"
+                     onerror="this.onerror=null;this.src='https://placehold.co/150x50/ffffff/004a99?text=Co-opBank';">
+            </div>
+            <div class="sidebar-menu">
+                <button onclick="goToSchedule()" class="sidebar-btn schedule-btn" title="Đặt lịch làm việc">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Đặt lịch</span>
+                </button>
+                <button onclick="goToEvaluation()" class="sidebar-btn evaluation-btn" title="Đánh giá dịch vụ">
+                    <i class="fas fa-star"></i>
+                    <span>Đánh giá</span>
+                </button>
+                <button onclick="goToHome()" class="sidebar-btn end-btn" title="Kết thúc">
+                    <i class="fas fa-home"></i>
+                    <span>Về trang chủ</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <div class="chat-header">
+                <h1><i class="fas fa-comments"></i> Trợ lý ảo Co-opBank</h1>
+                <div id="chatStatus" class="chat-status">
+                    Hãy nhấn 'Trò chuyện'!
+                </div>
+                <button id="muteBtn" class="mute-btn" title="Bật/Tắt âm thanh">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+            </div>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="empty-chat">
+                        <i class="fas fa-microphone"></i>
+                        <p>Chào bạn, tôi là trợ lý ảo của Co-opBank. Bạn cần hỗ trợ gì ạ?</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Bottom Actions -->
+            <div class="bottom-actions">
+                <button id="startBtn" class="btn btn-primary">
+                    <i class="fas fa-play"></i> Chạm để trò chuyện
+                </button>
+                <button id="stopBtn" class="btn btn-danger" style="display: none;">
+                    <i class="fas fa-stop"></i> Dừng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Directions Modal -->
+    <div id="directionsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" style="margin-bottom: 20px;">
+                <h2 style="color: #004a99; font-size: 1.8rem; margin-bottom: 20px;">
+                    <i class="fas fa-map-marked-alt"></i> Bản đồ chỉ đường
+                </h2>
+                <span class="close-button">&times;</span>
+            </div>
+            <div class="map-container" style="margin-bottom: 30px;">
+                <img src="/static/img/sieu-thi-aeon-ha-dong-1-1744268783.jpg" 
+                     alt="Bản đồ chỉ đường" 
+                     style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            </div>
+            <button id="closeDirectionsModal" class="btn btn-primary" style="background: linear-gradient(135deg, #004a99 0%, #0066cc 100%); color: white; padding: 12px 30px; border: none; border-radius: 25px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0, 74, 153, 0.3);">
+                <i class="fas fa-check"></i> Đã hiểu
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Import all JavaScript from index.html - sẽ copy toàn bộ script từ index.html
+        // Debug configuration
+        const DEBUG_SPEECH = true;
+        
+        // Debug logger for frontend
+        class FrontendDebugLogger {
+            constructor(debugEnabled) {
+                this.debugEnabled = debugEnabled;
+            }
+            
+            log(message, level = 'INFO', data = null) {
+                if (!this.debugEnabled) return;
+                
+                const timestamp = new Date().toLocaleTimeString('vi-VN', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                });
+                const prefix = `[${timestamp}] [${level}]`;
+                
+                if (data) {
+                    console.log(`${prefix} ${message}`, data);
+                } else {
+                    console.log(`${prefix} ${message}`);
+                }
+            }
+            
+            speech(action, details) {
+                this.log(`SPEECH: ${action}`, 'INFO', details);
+            }
+            
+            voice(action, details) {
+                this.log(`VOICE: ${action}`, 'INFO', details);
+            }
+            
+            api(method, url, data, response) {
+                this.log(`API: ${method} ${url}`, 'INFO', { request: data, response });
+            }
+            
+            error(message, error) {
+                this.log(message, 'ERROR', error);
+            }
+        }
+
+        const startBtn = document.getElementById("startBtn");
+        const stopBtn = document.getElementById("stopBtn");
+        const chatStatus = document.getElementById("chatStatus");
+        const chatMessages = document.getElementById("chatMessages");
+        const muteBtn = document.getElementById("muteBtn");
+        
+        // Initialize debug logger
+        let debugLogger = new FrontendDebugLogger(DEBUG_SPEECH);
+        
+        // Initialize debug config from backend
+        async function initDebugConfig() {
+            try {
+                const response = await fetch('/debug-config');
+                const config = await response.json();
+                debugLogger = new FrontendDebugLogger(config.DEBUG);
+                debugLogger.log('Debug logger initialized from backend', 'INFO', config);
+            } catch (error) {
+                debugLogger.log('Failed to load debug config, using default', 'WARNING', error);
+                debugLogger = new FrontendDebugLogger(DEBUG_SPEECH);
+            }
+        }
+        
+        initDebugConfig();
+
+        // Initialize streaming mode from config
+        let STREAMING_MODE = false;
+        async function initStreamingConfig() {
+            try {
+                const response = await fetch('/api/config');
+                const config = await response.json();
+                STREAMING_MODE = config.STREAMING_MODE || false;
+                window.STREAMING_MODE = STREAMING_MODE;
+                console.log('Streaming mode initialized:', STREAMING_MODE);
+            } catch (error) {
+                console.log('Failed to load streaming config, using default:', error);
+                STREAMING_MODE = false;
+                window.STREAMING_MODE = false;
+            }
+        }
+        
+        initStreamingConfig();
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition = new SpeechRecognition();
+        recognition.lang = "vi-VN";
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 1;
+        recognition.continuous = true;
+
+        // Button event listeners
+        startBtn.onclick = () => {
+            lastAddedMessage = "";
+            startContinuousMode();
+        };
+
+        stopBtn.onclick = () => {
+            stopContinuousMode("user-click-stop-button");
+        };
+
+        // Mute button functionality
+        muteBtn.onclick = () => {
+            isMuted = !isMuted;
+            
+            if (isMuted) {
+                muteBtn.classList.add('muted');
+                muteBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                muteBtn.title = "Bật âm thanh";
+                
+                // Tắt âm thanh hiện tại nếu đang phát
+                if (currentAudio && !currentAudio.paused) {
+                    currentAudio.pause();
+                    isAudioPlaying = false;
+                }
+            } else {
+                muteBtn.classList.remove('muted');
+                muteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+                muteBtn.title = "Tắt âm thanh";
+            }
+        };
+
+        function startContinuousMode() {
+            console.log("🚀 Button clicked - starting immediately");
+            const startTime = Date.now();
+            
+            startListening();
+            
+            console.log(`⏱️ UI update took ${Date.now() - startTime}ms`);
+            
+            if (navigator.permissions) {
+                navigator.permissions.query({name: 'microphone'}).then(function(result) {
+                    if (result.state === 'denied') {
+                        chatStatus.textContent = "❌ Cần cấp quyền truy cập microphone";
+                        chatStatus.className = "chat-status";
+                        isContinuousMode = false;
+                        isListening = false;
+                        startBtn.style.display = 'inline-flex';
+                        stopBtn.style.display = 'none';
+                    }
+                });
+            }
+        }
+        
+        function startListening() {
+            isContinuousMode = true;
+
+            chatStatus.textContent = "🎤 Đang lắng nghe...";
+            chatStatus.className = "chat-status";
+
+            startBtn.style.display = 'none';
+            stopBtn.style.display = 'inline-flex';
+
+            startContinuousListening();
+            
+            showListeningFeedback();
+        }
+        
+        function showListeningFeedback() {
+            let countdown = 5;
+            const countdownInterval = setInterval(() => {
+                if (!isContinuousMode) {
+                    clearInterval(countdownInterval);
+                    return;
+                }
+                
+                chatStatus.textContent = `🎤 Đang lắng nghe... (${countdown}s)`;
+                countdown--;
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    chatStatus.textContent = "🎤 Đang lắng nghe...";
+                }
+            }, 1000);
+        }
+        
+        function showRestartFeedback() {
+            let countdown = 3;
+            const countdownInterval = setInterval(() => {
+                if (!isContinuousMode) {
+                    clearInterval(countdownInterval);
+                    return;
+                }
+                
+                chatStatus.textContent = `🔄 Đang khởi động lại... (${countdown}s)`;
+                countdown--;
+                
+                if (countdown <= 0) {
+                    clearInterval(countdownInterval);
+                    chatStatus.textContent = "🎤 Đang lắng nghe...";
+                }
+            }, 1000);
+        }
+
+        function stopContinuousMode(caller = 'unknown') {
+            console.log("[STOP-MODE] stopContinuousMode called from:", caller);
+            console.log("[STOP-MODE] Stack trace:", new Error().stack);
+            console.log("[STOP-MODE] Current state - isContinuousMode:", isContinuousMode, "isListening:", isListening, "isProcessing:", isProcessing);
+            
+            isContinuousMode = false;
+            isListening = false;
+
+            if (silenceTimer) {
+                clearTimeout(silenceTimer);
+                silenceTimer = null;
+                console.log("[STOP-MODE] Cleared silenceTimer");
+            }
+            
+            removeListeningMessage();
+
+            startBtn.style.display = 'inline-flex';
+            stopBtn.style.display = 'none';
+
+            chatStatus.textContent = "";
+            chatStatus.className = "chat-status";
+
+            try {
+                recognition.stop();
+                console.log("[STOP-MODE] Recognition stopped successfully");
+            } catch (error) {
+                console.log("[STOP-MODE] Error stopping recognition:", error);
+            }
+            
+            console.log("[STOP-MODE] stopContinuousMode completed");
+        }
+
+        function isValidTranscript(transcript) {
+            const trimmed = transcript.toLowerCase().trim();
+            console.log("[NOISE-FILTER] Checking transcript:", `"${trimmed}"`);
+
+            // 1. Độ dài tối thiểu
+            if (trimmed.length < 3) {
+                console.log("[NOISE-FILTER] Reject: too short:", `"${trimmed}"`);
+                return false;
+            }
+
+            // 1.5. KIỂM TRA SỐ TỪ: Nếu transcript > 30 từ → reject ngay, không quan tâm keyword
+            const words = trimmed.split(/\s+/).filter(w => w.length > 0);
+            const wordCount = words.length;
+            const MAX_WORDS = 30;
+            
+            console.log("[NOISE-FILTER] Word count check:", "wordCount:", wordCount, "maxWords:", MAX_WORDS);
+            
+            if (wordCount > MAX_WORDS) {
+                console.log("[NOISE-FILTER] Reject: too many words:", `"${trimmed.substring(0, 80)}..."`, 
+                    "wordCount:", wordCount, "maxWords:", MAX_WORDS);
+                // Throw error đặc biệt để caller biết cần restart
+                const error = new Error("TOO_MANY_WORDS_REJECT");
+                error.type = 'TOO_MANY_WORDS_REJECT';
+                error.transcript = trimmed;
+                throw error;
+            }
+
+            // 2. Từ khóa quan trọng - cho phép dù ngắn
+            const importantKeywords = [
+                'xin chào', 'chào', 'hello', 'hi',
+                'cảm ơn', 'thank', 'thanks',
+                'tạm biệt', 'bye', 'goodbye',
+                'bạn là ai', 'bạn làm gì', 'giúp',
+                'đặt lịch', 'lịch hẹn', 'schedule',
+                'đánh giá', 'evaluation',
+                'chỉ đường', 'bản đồ', 'map', 'direction'
+            ];
+            
+            const hasImportantKeyword = importantKeywords.some(keyword => 
+                trimmed.includes(keyword)
+            );
+            if (hasImportantKeyword) {
+                console.log("[NOISE-FILTER] Important keyword detected in:", `"${trimmed}"`);
+            }
+
+            // 3. Tách từ (đã tách ở trên, tái sử dụng)
+            const cleanWords = words.map(w => w.replace(/[.,!?;:]/g, ''));
+            
+            // 4. Từ đơn lẻ không có nghĩa
+            const singleWordNoise = ['có', 'không', 'ừ', 'ờ', 'à', 'um', 'uh', 'eh', 'ah', 'oh', 'hmm', 'ok', 'okay'];
+            
+            if (words.length === 1) {
+                const cleanWord = cleanWords[0];
+                if (singleWordNoise.includes(cleanWord) && !hasImportantKeyword) {
+                    console.log("[NOISE-FILTER] Reject: single word noise:", `"${trimmed}"`);
+                    return false;
+                }
+            }
+
+            // 5. Số từ có nghĩa tối thiểu (trừ khi có từ khóa quan trọng)
+            const invalidWords = [
+                'phẩy', 'à', 'ờ', 'ừ', 'um', 'uh', 'eh', 'ah', 'oh', 'hmm',
+                '...', '.', '..', ',', ',,', '-', '--'
+            ];
+            
+            const meaningfulWords = cleanWords.filter(w => 
+                w.length >= 2 && !invalidWords.includes(w)
+            );
+            
+            if (!hasImportantKeyword && meaningfulWords.length < 2) {
+                console.log("[NOISE-FILTER] Reject: not enough meaningful words:", `"${trimmed}"`, "meaningful:", meaningfulWords);
+                return false;
+            }
+
+            // 6. Tỷ lệ chữ cái (ít nhất 50% là chữ cái)
+            const letterCount = (trimmed.match(/[a-zA-Zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/g) || []).length;
+            if (letterCount / trimmed.length < 0.5) {
+                console.log("[NOISE-FILTER] Reject: too many non-letter characters:", `"${trimmed}"`, "ratio:", (letterCount / trimmed.length).toFixed(2));
+                return false;
+            }
+
+            // 7. Từ lặp lại quá nhiều (ví dụ: "có có có")
+            if (meaningfulWords.length >= 3) {
+                const uniqueWords = new Set(meaningfulWords);
+                if (uniqueWords.size === 1) {
+                    console.log("[NOISE-FILTER] Reject: repeated single word:", `"${trimmed}"`);
+                    return false;
+                }
+            }
+
+            // 8. Chỉ có "có" hoặc "không" với dấu câu
+            if (/^(có|không)[.,!?;:]*$/.test(trimmed) && !hasImportantKeyword) {
+                console.log("[NOISE-FILTER] Reject: only 'có' or 'không' with punctuation:", `"${trimmed}"`);
+                return false;
+            }
+
+            // 9. Invalid words (kiểm tra toàn bộ transcript)
+            const invalidPhrases = [
+                'phẩy', 'phẩy phẩy', 'phẩy phẩy phẩy',
+                'à', 'à à', 'à à à',
+                'ờ', 'ờ ờ', 'ờ ờ ờ',
+                'ừ', 'ừ ừ', 'ừ ừ ừ',
+                'um', 'um um', 'um um um',
+                'uh', 'uh uh', 'uh uh uh',
+                'eh', 'eh eh', 'eh eh eh',
+                'ah', 'ah ah', 'ah ah ah',
+                'oh', 'oh oh', 'oh oh oh',
+                'hmm', 'hmm hmm', 'hmm hmm hmm',
+                '...', '....', '.....',
+                '.', '..', '...',
+                ',', ',,', ',,,',
+                '-', '--', '---'
+            ];
+            
+            if (invalidPhrases.includes(trimmed)) {
+                console.log("[NOISE-FILTER] Reject: invalid phrase:", `"${trimmed}"`);
+                return false;
+            }
+
+            // 10. Chứa "phẩy"
+            if (trimmed.includes('phẩy')) {
+                console.log("[NOISE-FILTER] Reject: contains 'phẩy':", `"${trimmed}"`);
+                return false;
+            }
+
+            // 11. Kiểm tra pattern: câu chỉ có dấu câu hoặc ký tự đặc biệt
+            if (/^[^a-zA-Zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ\s]+$/.test(trimmed)) {
+                console.log("[NOISE-FILTER] Reject: only punctuation/special chars:", `"${trimmed}"`);
+                return false;
+            }
+
+            // 12. Phải có từ khóa liên quan đến ngân hàng hoặc câu hỏi, nếu không thì reject
+            const domainKeywords = [
+                // ngân hàng & tổ chức
+                'ngân hàng', 'co-opbank', 'coopbank', 'cô ốp banh', 'copd banh', 'quỹ tín dụng', 'qtdnd',
+                'bambo', 'lễ tân', 'tư vấn', 'hỗ trợ', 'dịch vụ',
+
+                // sản phẩm chính
+                'tài khoản', 'thẻ', 'thẻ thanh toán', 'thẻ ngân hàng',
+                'tiết kiệm', 'tiền gửi', 'tiền gửi có kỳ hạn', 'tiền gửi không kỳ hạn',
+                'vay', 'khoản vay', 'vay vốn', 'vay tiền', 'vay mua nhà', 'vay mua ô tô',
+                'vay kinh doanh', 'vay không tài sản đảm bảo', 'thấu chi',
+                'cầm cố sổ tiết kiệm', 'vay bù đắp', 'vay trả nợ trước hạn',
+                'vay nông nghiệp', 'vay dự án đầu tư', 'vay vốn lưu động',
+                'vay mua tài sản cố định',
+                'lãi suất', 'phí', 'chi nhánh', 'phòng giao dịch', 'atm',
+
+                // dịch vụ số
+                'internet banking', 'mobile banking', 'ngân hàng số', 'cf-ebank', 'cfe-biz',
+
+                // dịch vụ / tiện ích khác
+                'bảo lãnh', 'bảo hiểm', 'bảo hiểm sức khỏe',
+                'chăm sóc khách hàng', 'dịch vụ khách hàng', 'trả lương', 'ủy thác trả lương',
+
+                // nội dung giới thiệu / tổ chức
+                'tổng quan', 'lịch sử', 'quá trình hình thành', 'ban lãnh đạo', 'sơ đồ tổ chức',
+
+                // tuyển dụng / nhân sự
+                'tuyển dụng', 'việc làm', 'nhân sự',
+
+                // động từ/cụm câu hỏi
+                'là gì', 'bao nhiêu', 'như thế nào', 'ở đâu', 'khi nào', 'làm sao',
+                'mở tài khoản', 'gửi tiết kiệm', 'rút tiền', 'chuyển tiền',
+
+                // TỪ KHÓA CÂU HỎI CHUNG - MỞ RỘNG
+                'tôi muốn', 'tôi cần', 'cho tôi biết', 'có thể', 'có những',
+                'thông tin', 'dịch vụ', 'sản phẩm', 'loại hình', 'loại',
+                'điều kiện', 'thủ tục', 'quy trình', 'cách thức', 'phương thức',
+                'yêu cầu', 'giấy tờ', 'hồ sơ', 'tài liệu', 'chứng từ',
+                'thời gian', 'thời hạn', 'kỳ hạn', 'hạn mức',
+                'ưu đãi', 'khuyến mãi', 'chương trình', 'chính sách',
+                'hướng dẫn', 'tư vấn', 'tư vấn viên', 'nhân viên',
+                'liên hệ', 'hotline', 'số điện thoại', 'địa chỉ',
+                'giờ làm việc', 'giờ mở cửa', 'thời gian làm việc',
+                'có được không', 'được không', 'có thể không',
+                'cần gì', 'cần những gì', 'cần bao nhiêu',
+                'giá', 'chi phí', 'phí dịch vụ', 'phí giao dịch',
+                'rủi ro', 'an toàn', 'bảo mật',
+                'so sánh', 'khác nhau', 'giống nhau',
+                'đăng ký', 'đăng ký online', 'đăng ký trực tuyến',
+                'tra cứu', 'kiểm tra', 'xem', 'tìm hiểu',
+                'thắc mắc', 'hỏi', 'câu hỏi',
+                'của bạn', 'của các bạn', 'của ngân hàng',
+            ];
+
+            const hasDomainKeyword = domainKeywords.some(keyword =>
+                trimmed.includes(keyword)
+            );
+
+            // THÊM: Kiểm tra nếu là câu hỏi hợp lệ dựa trên độ dài và cấu trúc
+            // Chấp nhận các câu hỏi đủ dài và có cấu trúc câu hỏi rõ ràng
+            const isLongEnoughQuestion = trimmed.length >= 15; // Câu hỏi đủ dài (ít nhất 15 ký tự)
+            const hasQuestionStructure = 
+                /[?]/.test(trimmed) || // Có dấu hỏi
+                /^(tôi|em|mình|bạn|anh|chị|quý khách|khách hàng)/i.test(trimmed) || // Bắt đầu bằng đại từ
+                /(muốn|muốn biết|cần|cần biết|hỏi|thắc mắc|cho biết|xin hỏi)/i.test(trimmed) || // Có từ thể hiện ý định hỏi
+                /(có thể|được không|như thế nào|bằng cách nào)/i.test(trimmed); // Có cụm từ hỏi
+
+            const isValidQuestion = isLongEnoughQuestion && hasQuestionStructure;
+
+            if (!hasImportantKeyword && !hasDomainKeyword && !isValidQuestion) {
+                console.log("[NOISE-FILTER] Reject: no domain keyword in transcript:", `"${trimmed}"`);
+                return false;
+            }
+
+            console.log("[NOISE-FILTER] Accept transcript:", `"${trimmed}"`);
+            return true;
+        }
+
+        async function processTranscript(transcript) {
+            if (isProcessing) {
+                console.log("Already processing, ignoring duplicate transcript");
+                return;
+            }
+
+            // Lớp bảo vệ bổ sung: nếu transcript từ giọng nói mà không hợp lệ, dừng lại luôn
+            const trimmed = (transcript || "").toLowerCase().trim();
+            let isValid = false;
+            try {
+                isValid = isValidTranscript(trimmed);
+            } catch (error) {
+                // Xử lý long noise hoặc too many words error - restart recognition
+                if (error.type === 'LONG_NOISE_REJECT' || error.type === 'TOO_MANY_WORDS_REJECT') {
+                    console.log("[VOICE] Long noise or too many words detected at processTranscript, restarting recognition");
+                    // Ẩn message "Đang nghe..." khi reject
+                    removeListeningMessage();
+                    restartRequestedDelay = 400;
+                    forceRestartRecognition(error.type === 'TOO_MANY_WORDS_REJECT' ? 
+                        "too many words: " + (error.transcript || trimmed).substring(0, 50) :
+                        "long noise transcript: " + (error.transcript || trimmed).substring(0, 50));
+                    isProcessing = false;
+                    currentTranscript = "";
+                    return;
+                }
+                // Re-throw nếu không phải long noise error
+                throw error;
+            }
+            
+            if (!isValid) {
+                console.log("[VOICE] Rejected at processTranscript (safety guard):", `"${trimmed}"`);
+                // Ẩn message "Đang nghe..." khi reject
+                removeListeningMessage();
+                isProcessing = false;
+                currentTranscript = "";
+                return;
+            }
+
+            if (isListening) {
+                recognition.stop();
+                isListening = false;
+            }
+
+            isProcessing = true;
+            currentTranscript = transcript;
+            console.log("Processing started, microphone disabled, transcript:", transcript);
+
+            const existingMessage = chatMessages.querySelector('.message.user:last-child');
+            console.log("Processing transcript:", transcript);
+            
+            chatStatus.textContent = "⏳ Đang xử lý";
+            chatStatus.className = "chat-status";
+
+            await processQuestionNormal(transcript);
+        }
+
+        async function processQuestionNormal(transcript) {
+            let thinkingElement = null;
+            
+            try {
+                console.log("🚀 Starting API call to /api/ask");
+                const startTime = Date.now();
+                
+                thinkingElement = addThinkingMessage();
+                
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => {
+                    console.log("⏰ API call timeout after 30 seconds");
+                    controller.abort();
+                }, 120000);
+                
+                const response = await fetch("/api/ask", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ question: transcript }),
+                    signal: controller.signal
+                });
+                
+                clearTimeout(timeoutId);
+                
+                const endTime = Date.now();
+                console.log(`⏱️ API call took ${endTime - startTime}ms`);
+
+                const data = await response.json();
+                console.log("🔍 Full response data:", data);
+                console.log("🔍 Redirect value:", data.redirect);
+                console.log("🔍 Redirect type:", typeof data.redirect);
+                currentAnswer = data.answer;
+
+                const answerTimestamp = Date.now();
+                replaceThinkingWithAnswer(thinkingElement, data.answer, answerTimestamp);
+
+                if (isContinuousMode) {
+                    chatStatus.textContent = "🔊 Đang trả lời...";
+                    chatStatus.className = "chat-status";
+                } else {
+                    chatStatus.textContent = "✅ Hoàn tất";
+                    chatStatus.className = "chat-status";
+                }
+
+                console.log("🔍 About to call playTTS with redirect:", data.redirect);
+                if (data.answer && typeof data.answer === 'string') {
+                    await playTTS(data.answer, data.redirect);
+                } else {
+                    console.error("❌ TTS Error: Invalid answer data:", data.answer);
+                }
+
+            } catch (error) {
+                chatStatus.textContent = "❌ Lỗi: " + error.message;
+                chatStatus.className = "chat-status";
+                
+                isProcessing = false;
+                currentTranscript = "";
+
+                if (isContinuousMode) {
+                    setTimeout(() => {
+                        if (isContinuousMode && !isListening && !isModalOpen) {
+                            if (currentAudio && currentAudio.context && currentAudio.context.state === 'running') {
+                                console.log("Audio is playing, not restarting microphone");
+                                return;
+                            }
+                            
+                            if (isProcessing) {
+                                console.log("Currently processing, not restarting microphone");
+                                return;
+                            }
+                            
+                            startContinuousListening();
+                        }
+                    }, 1000);
+                }
+            }
+        }
+
+        function scheduleSilenceDetection() {
+            // Đặt lại bộ đếm im lặng, dùng chung với silenceTimer đã có
+            if (silenceTimer) {
+                clearTimeout(silenceTimer);
+                silenceTimer = null;
+                console.log("[SILENCE-DETECT] Cleared previous silence timer");
+            }
+
+            console.log("[SILENCE-DETECT] Scheduling silence detection (5s timeout)");
+            
+            // Sau một khoảng im lặng, chỉ restart recognition thay vì stop continuous mode
+            // Chỉ user click nút Dừng mới được stop continuous mode
+            silenceTimer = setTimeout(() => {
+                console.log("[SILENCE-DETECT] Silence detected after interim speech, checking state...");
+                console.log("[SILENCE-DETECT] State - isContinuousMode:", isContinuousMode, "isProcessing:", isProcessing, "isAudioPlaying:", isAudioPlaying, "isModalOpen:", isModalOpen);
+                
+                // KHÔNG restart nếu audio đang phát (tránh echo/feedback loop)
+                if (isContinuousMode && !isProcessing && !isAudioPlaying && !isModalOpen) {
+                    console.log("[SILENCE-DETECT] Restarting recognition after silence (NOT stopping continuous mode)");
+                    debugLogger.speech("silence-restart", "Restarting recognition after extended silence after interim results");
+                    
+                    // Chỉ restart recognition, không stop continuous mode
+                    if (!isListening) {
+                        startContinuousListening();
+                    }
+                } else {
+                    console.log("[SILENCE-DETECT] Skipping restart - conditions not met");
+                }
+            }, 5000);
+        }
+
+        // Hàm helper để force restart recognition khi reject invalid transcript
+        function forceRestartRecognition(reason, delay = 400) {
+            const now = Date.now();
+            
+            if (isForceRestarting || (now - lastForceRestartTime) < FORCE_RESTART_COOLDOWN) {
+                console.log("⏸️ Force restart skipped - cooldown or already restarting:", reason);
+                return;
+            }
+            
+            console.log("🔄 Force restarting recognition:", reason);
+            isForceRestarting = true;
+            lastForceRestartTime = now;
+            restartRequested = true;
+            restartRequestedDelay = Math.max(delay, 200);
+            
+            if (restartTimer) {
+                clearTimeout(restartTimer);
+                restartTimer = null;
+            }
+            
+            if (isListening) {
+                try {
+                    recognition.stop();
+                } catch (error) {
+                    console.log("Error stopping recognition:", error);
+                    isForceRestarting = false;
+                    restartRequested = false;
+                }
+            } else {
+                scheduleRestartAfterDelay();
+            }
+        }
+        
+        function scheduleRestartAfterDelay() {
+            if (!restartRequested) {
+                isForceRestarting = false;
+                return;
+            }
+            
+            if (restartTimer) {
+                clearTimeout(restartTimer);
+            }
+            
+            restartTimer = setTimeout(() => {
+                restartTimer = null;
+                
+                if (!restartRequested) {
+                    isForceRestarting = false;
+                    return;
+                }
+                
+                if (!isContinuousMode || isProcessing || isAudioPlaying || isModalOpen) {
+                    scheduleRestartAfterDelay();
+                    return;
+                }
+                
+                restartRequested = false;
+                isForceRestarting = false;
+                startContinuousListening();
+            }, restartRequestedDelay);
+        }
+
+        function createNewRecognition() {
+            recognition = new SpeechRecognition();
+            recognition.lang = "vi-VN";
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 1;
+            recognition.continuous = true;
+
+            recognition.onresult = async (event) => {
+                const results = event.results;
+                const transcript = results[0][0].transcript.toLowerCase().trim();
+                const isFinal = results[0].isFinal;
+                // Confidence score (0-1), có thể không có trong một số browser
+                const confidence = results[0][0].confidence !== undefined ? results[0][0].confidence : null;
+                const currentTime = Date.now();
+
+                console.log("Recognition result:", transcript, "isFinal:", isFinal, "confidence:", confidence);
+
+                // QUAN TRỌNG: Kiểm tra isProcessing và isAudioPlaying ở ĐẦU handler
+                // để tránh xử lý khi đang xử lý câu hỏi khác hoặc đang phát audio
+                if (isProcessing) {
+                    console.log("⚠️ Already processing another question, ignoring result:", transcript, "isFinal:", isFinal);
+                    return;
+                }
+                
+                if (isAudioPlaying) {
+                    console.log("⚠️ Audio is playing, ignoring result to prevent echo:", transcript, "isFinal:", isFinal);
+                    return;
+                }
+                
+                if (currentAudio && !currentAudio.paused) {
+                    console.log("⚠️ Audio is playing (check paused), ignoring result:", transcript, "isFinal:", isFinal);
+                    return;
+                }
+
+                if ((transcript.includes('kết thúc') || transcript.includes('dừng lại') || transcript.includes('thôi') || transcript.includes('dừng trò chuyện') || transcript.includes('dừng') || transcript.includes('stop') || transcript.includes('end')) && isContinuousMode) {
+                    chatStatus.textContent = '⏹️ Đang dừng trò chuyện...';
+                    chatStatus.className = 'status status-processing';
+
+                    isContinuousMode = false;
+                    isListening = false;
+
+                    try {
+                        recognition.stop();
+                    } catch (error) {
+                        console.log("Error stopping recognition:", error);
+                    }
+
+                    chatStatus.textContent = '';
+                    chatStatus.className = 'status status-complete';
+
+                    startBtn.style.display = 'inline-flex';
+                    stopBtn.style.display = 'none';
+
+                    return;
+                }
+
+                if (!isFinal && currentTime - lastTranscriptTime < 100) {
+                    console.log("Too soon, ignoring transcript");
+                } else {
+                    lastTranscriptTime = currentTime;
+                }
+                
+                if (silenceTimer) {
+                    clearTimeout(silenceTimer);
+                    silenceTimer = null;
+                    console.log("Silence timer cleared due to speech");
+                }
+
+                let isValid = false;
+                try {
+                    isValid = isValidTranscript(transcript);
+                } catch (error) {
+                    // Xử lý long noise hoặc too many words error - restart ngay cả khi interim
+                    if (error.type === 'LONG_NOISE_REJECT' || error.type === 'TOO_MANY_WORDS_REJECT') {
+                        console.log("[NOISE-FILTER] Long noise or too many words detected, restarting recognition immediately");
+                        // Ẩn message "Đang nghe..." khi reject
+                        removeListeningMessage();
+                        restartRequestedDelay = 400;
+                        forceRestartRecognition(error.type === 'TOO_MANY_WORDS_REJECT' ? 
+                            "too many words: " + (error.transcript || transcript).substring(0, 50) :
+                            "long noise transcript: " + (error.transcript || transcript).substring(0, 50));
+                        return;
+                    }
+                    // Re-throw nếu không phải long noise error
+                    throw error;
+                }
+                
+                if (!isValid) {
+                    console.log("Invalid transcript:", transcript);
+                    // Ẩn message "Đang nghe..." khi reject
+                    removeListeningMessage();
+                    
+                    if (isFinal) {
+                        restartRequestedDelay = 400;
+                        forceRestartRecognition("invalid transcript: " + transcript);
+                    }
+                    
+                    return;
+                }
+
+                console.log("Processing transcript:", transcript, "isFinal:", isFinal);
+                
+                if (isFinal) {
+                    console.log("Final result received, processing:", transcript);
+                    
+                    // Kiểm tra confidence score
+                    // Chỉ reject khi confidence >= 0.1 (đảm bảo là giá trị thực sự) VÀ < 0.3 (rất thấp)
+                    // Nếu confidence = 0 hoặc null, coi như browser không hỗ trợ → bỏ qua check
+                    if (confidence !== null && confidence >= 0.1 && confidence < 0.3) {
+                        console.log("⚠️ Low confidence score, likely noise:", transcript, "confidence:", confidence);
+                        // Ẩn message "Đang nghe..." khi reject
+                        removeListeningMessage();
+                        forceRestartRecognition("low confidence");
+                        return;
+                    }
+                    
+                    // Debounce: Kiểm tra thời gian giữa các final result
+                    const timeSinceLastFinal = Date.now() - lastFinalResultTime;
+                    if (timeSinceLastFinal < MIN_FINAL_RESULT_INTERVAL && lastFinalResultTime > 0) {
+                        console.log("⚠️ Final result too soon after previous, likely noise:", transcript, "interval:", timeSinceLastFinal, "ms");
+                        // Ẩn message "Đang nghe..." khi reject
+                        removeListeningMessage();
+                        forceRestartRecognition("debounce");
+                        return;
+                    }
+                    
+                    // Cập nhật thời gian final result cuối cùng
+                    lastFinalResultTime = Date.now();
+                    
+                    // DỪNG recognition NGAY LẬP TỨC để tránh nhận thêm final result
+                    if (isListening) {
+                        try {
+                            recognition.stop();
+                            isListening = false;
+                            console.log("🛑 Recognition stopped immediately after final result");
+                        } catch (error) {
+                            console.log("Error stopping recognition:", error);
+                        }
+                    }
+                    
+                    const questionTimestamp = Date.now();
+                    const isDuplicate = lastAddedMessage === transcript;
+                    
+                    if (!isDuplicate) {
+                        lastAddedMessage = transcript;
+                        
+                        if (messageTimeout) {
+                            clearTimeout(messageTimeout);
+                        }
+                        
+                        // Set isProcessing TRƯỚC KHI xử lý để tránh race condition
+                        isProcessing = true;
+                        pendingFinalProcessing = true;
+
+                        pendingFinalProcessing = false;
+                        finalizeListeningMessage(transcript, questionTimestamp);
+                        
+                        appendChatEntry({
+                            question: transcript,
+                            answer: null,
+                            questionTimestamp,
+                            answerTimestamp: null
+                        });
+                        console.log("✅ Final message added");
+                        
+                        processQuestion(transcript);
+                    } else {
+                        console.log("Duplicate message detected, skipping addUserMessage");
+                        pendingFinalProcessing = false;
+                        isProcessing = false;
+                        removeListeningMessage();
+                    }
+                    
+                } else {
+                    // Interim result - validate ngay cả khi interim để reject transcript dài sớm
+                    if (!isProcessing && !isAudioPlaying && (!currentAudio || currentAudio.paused)) {
+                        // Validate interim result để reject transcript dài ngay
+                        let isValidInterim = false;
+                        try {
+                            isValidInterim = isValidTranscript(transcript);
+                        } catch (error) {
+                            // Xử lý long noise hoặc too many words error - restart ngay
+                            if (error.type === 'LONG_NOISE_REJECT' || error.type === 'TOO_MANY_WORDS_REJECT') {
+                                console.log("[NOISE-FILTER] Long noise or too many words detected in interim result, restarting recognition");
+                                // Ẩn message "Đang nghe..." khi reject
+                                removeListeningMessage();
+                                restartRequestedDelay = 400;
+                                forceRestartRecognition(error.type === 'TOO_MANY_WORDS_REJECT' ? 
+                                    "too many words (interim): " + (error.transcript || transcript).substring(0, 50) :
+                                    "long noise (interim): " + (error.transcript || transcript).substring(0, 50));
+                                return;
+                            }
+                            throw error;
+                        }
+                        
+                        // Chỉ hiển thị nếu valid
+                        if (isValidInterim) {
+                        if (!listeningMessageElement) {
+                            listeningMessageElement = addListeningMessage();
+                        }
+                        scheduleSilenceDetection();
+                        } else {
+                            console.log("[NOISE-FILTER] Invalid interim transcript, ignoring");
+                            // Ẩn message "Đang nghe..." khi reject
+                            removeListeningMessage();
+                        }
+                    } else {
+                        console.log("⚠️ Skipping interim result - isProcessing:", isProcessing, "isAudioPlaying:", isAudioPlaying);
+                    }
+                }
+            };
+
+            recognition.onend = () => {
+                isListening = false;
+                console.log("Recognition ended, processing any pending transcript");
+                
+                if (restartRequested) {
+                    scheduleRestartAfterDelay();
+                    return;
+                }
+                
+                if (isForceRestarting) {
+                    isForceRestarting = false;
+                }
+                
+                if (isAudioPlaying) {
+                    console.log("Audio is playing, not restarting microphone (prevent echo)");
+                    return;
+                }
+                
+                if (currentAudio && !currentAudio.paused) {
+                    console.log("Audio is playing, not restarting microphone");
+                    return;
+                }
+                
+                if (isProcessing) {
+                    console.log("Currently processing, not restarting microphone");
+                    return;
+                }
+                
+                if (isContinuousMode && !isModalOpen) {
+                    if (!isListening && !isProcessing && !isAudioPlaying) {
+                        console.log("Auto-restarting recognition after end...");
+                        startContinuousListening();
+                    }
+                }
+            };
+
+            recognition.onerror = (err) => {
+                debugLogger.error("Speech recognition error", {
+                    error: err.error,
+                    isContinuousMode,
+                    isListening,
+                    isProcessing,
+                    audioPlaying: currentAudio && !currentAudio.paused
+                });
+                
+                if (err.error === 'aborted') {
+                    debugLogger.speech("aborted", "Signal aborted - possible causes: microphone disconnected, audio context conflict, browser security policy");
+                    isListening = false;
+                    
+                } else if (err.error === 'no-speech') {
+                    debugLogger.speech("no-speech", "No speech detected");
+                    chatStatus.textContent = "🎤 Không nghe thấy giọng nói, thử lại...";
+                    chatStatus.className = "chat-status";
+                    
+                    // KHÔNG restart nếu audio đang phát (tránh echo/feedback loop)
+                    if (isContinuousMode && !isAudioPlaying) {
+                        if (!isListening && !isProcessing && !isModalOpen) {
+                            debugLogger.speech("restart", "Restarting after no-speech");
+                            startContinuousListening();
+                        }
+                    }
+                } else if (err.error === 'not-allowed') {
+                    debugLogger.error("Microphone permission denied", err.error);
+                    chatStatus.textContent = "❌ Cần quyền truy cập microphone";
+                    chatStatus.className = "chat-status";
+                    
+                } else if (err.error === 'network') {
+                    debugLogger.error("Network error", err.error);
+                    chatStatus.textContent = "❌ Lỗi mạng, kiểm tra kết nối";
+                    chatStatus.className = "chat-status";
+                    
+                } else {
+                    debugLogger.error("Unknown speech recognition error", err.error);
+                    chatStatus.textContent = "❌ Lỗi: " + err.error;
+                    chatStatus.className = "chat-status";
+
+                    // KHÔNG restart nếu audio đang phát (tránh echo/feedback loop)
+                    if (isContinuousMode && !isAudioPlaying) {
+                        if (!isListening && !isProcessing && !isModalOpen) {
+                            debugLogger.speech("restart", "Restarting after error");
+                            startContinuousListening();
+                        }
+                    }
+                }
+            };
+        }
+
+        let currentAudio = null;
+        let currentAnswer = "";
+        let currentTranscript = "";
+        let listeningMessageElement = null;
+
+        let isListening = false;
+        let isContinuousMode = false;
+        let lastTranscriptTime = 0;
+        let lastFinalResultTime = 0;
+        const MIN_FINAL_RESULT_INTERVAL = 1000; // 1 giây - khoảng thời gian tối thiểu giữa các final result
+        let silenceTimer = null;
+        let isProcessing = false;
+        let isAudioPlaying = false;
+        let isModalOpen = false;
+        let isMuted = false;
+        
+        let lastAddedMessage = "";
+        let messageTimeout = null;
+        let pendingFinalProcessing = false;
+        let isForceRestarting = false;
+        let lastForceRestartTime = 0;
+        let restartRequested = false;
+        let restartRequestedDelay = 0;
+        let restartTimer = null;
+        const FORCE_RESTART_COOLDOWN = 500;
+
+        const CHAT_HISTORY_KEY = 'chatHistory';
+
+        function getChatHistory() {
+            try {
+                const stored = sessionStorage.getItem(CHAT_HISTORY_KEY);
+                return stored ? JSON.parse(stored) : [];
+            } catch (error) {
+                console.error('Failed to parse chat history from sessionStorage', error);
+                return [];
+            }
+        }
+
+        function saveChatHistory(history) {
+            sessionStorage.setItem(CHAT_HISTORY_KEY, JSON.stringify(history));
+        }
+
+        function appendChatEntry(entry) {
+            const history = getChatHistory();
+            history.push(entry);
+            saveChatHistory(history);
+        }
+
+        function updateLastChatEntry(updates) {
+            const history = getChatHistory();
+            if (!history.length) return;
+
+            const lastEntry = {
+                ...history[history.length - 1],
+                ...updates
+            };
+
+            history[history.length - 1] = lastEntry;
+            saveChatHistory(history);
+        }
+
+        function clearChatHistory() {
+            sessionStorage.removeItem(CHAT_HISTORY_KEY);
+        }
+
+        loadChatHistory();
+
+        chatStatus.textContent = "Hãy nhấn 'Trò chuyện'!";
+        chatStatus.className = "chat-status";
+
+        function loadChatHistory() {
+            const history = getChatHistory();
+            displayChatHistory(history);
+        }
+
+        function addUserMessage(text, timestamp = Date.now()) {
+            const timeString = new Date(timestamp).toLocaleTimeString('vi-VN', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            const messageHtml = `
+                <div class="message user">
+                    <div class="message-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">${text}</div>
+                        <div class="message-time">${timeString}</div>
+                    </div>
+                </div>
+            `;
+
+            if (chatMessages.querySelector('.empty-chat')) {
+                chatMessages.innerHTML = messageHtml;
+            } else {
+                chatMessages.insertAdjacentHTML('beforeend', messageHtml);
+            }
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function addListeningMessage() {
+            const timestamp = new Date().toLocaleTimeString('vi-VN', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            const messageHtml = `
+                <div class="message user listening-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">
+                            <span>Đang nghe...</span>
+                            <div class="thinking-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                        <div class="message-time">${timestamp}</div>
+                    </div>
+                </div>
+            `;
+
+            if (chatMessages.querySelector('.empty-chat')) {
+                chatMessages.innerHTML = messageHtml;
+            } else {
+                chatMessages.insertAdjacentHTML('beforeend', messageHtml);
+            }
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            return chatMessages.lastElementChild;
+        }
+
+        function finalizeListeningMessage(text, timestamp = Date.now()) {
+            if (!listeningMessageElement) {
+                addUserMessage(text, timestamp);
+                return null;
+            }
+
+            const timeString = new Date(timestamp).toLocaleTimeString('vi-VN', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+
+            listeningMessageElement.classList.remove('listening-message');
+            const textEl = listeningMessageElement.querySelector('.message-text');
+            const timeEl = listeningMessageElement.querySelector('.message-time');
+
+            if (textEl) {
+                textEl.textContent = text;
+            }
+            if (timeEl) {
+                timeEl.textContent = timeString;
+            }
+
+            const finalizedElement = listeningMessageElement;
+            listeningMessageElement = null;
+            return finalizedElement;
+        }
+
+        function removeListeningMessage() {
+            if (listeningMessageElement) {
+                listeningMessageElement.remove();
+                listeningMessageElement = null;
+            }
+        }
+
+        function addAssistantMessage(text, timestamp = Date.now()) {
+            const timeString = new Date(timestamp).toLocaleTimeString('vi-VN', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            const messageHtml = `
+                <div class="message assistant">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">${text}</div>
+                        <div class="message-time">${timeString}</div>
+                    </div>
+                </div>
+            `;
+
+            chatMessages.insertAdjacentHTML('beforeend', messageHtml);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addThinkingMessage() {
+            const timestamp = new Date().toLocaleTimeString('vi-VN', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            const messageHtml = `
+                <div class="message assistant thinking-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">
+                            <span>Đang suy nghĩ</span>
+                            <div class="thinking-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                        <div class="message-time">${timestamp}</div>
+                    </div>
+                </div>
+            `;
+            
+            if (chatMessages.querySelector('.empty-chat')) {
+                chatMessages.innerHTML = messageHtml;
+            } else {
+                chatMessages.insertAdjacentHTML('beforeend', messageHtml);
+            }
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            return chatMessages.lastElementChild;
+        }
+
+        function replaceThinkingWithAnswer(thinkingElement, answerText, timestamp = Date.now()) {
+            if (!thinkingElement) return;
+            
+            const timeString = new Date(timestamp).toLocaleTimeString('vi-VN', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            const messageHtml = `
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <div class="message-text">${answerText}</div>
+                    <div class="message-time">${timeString}</div>
+                </div>
+            `;
+            
+            thinkingElement.innerHTML = messageHtml;
+            thinkingElement.classList.remove('thinking-message');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            updateLastChatEntry({
+                answer: answerText,
+                answerTimestamp: timestamp
+            });
+
+            // Cho phép người dùng gửi lại cùng một câu sau khi đã nhận được phản hồi
+            lastAddedMessage = "";
+        }
+
+        function displayChatHistory(history) {
+            if (!Array.isArray(history) || history.length === 0) {
+                chatMessages.innerHTML = `
+                    <div class="empty-chat">
+                        <i class="fas fa-microphone"></i>
+                        <p>Chào bạn, tôi là trợ lý ảo của Co-opBank. Bạn cần hỗ trợ gì ạ?</p>
+                    </div>
+                `;
+                return;
+            }
+
+            chatMessages.innerHTML = '';
+            history.forEach(item => {
+                if (item && item.question) {
+                    addUserMessage(item.question, item.questionTimestamp || Date.now());
+                }
+                if (item && item.answer) {
+                    addAssistantMessage(item.answer, item.answerTimestamp || Date.now());
+                }
+            });
+        }
+
+        // ========== SMART TTS SERVICE ==========
+        class SmartTTS {
+            constructor() {
+                this.synth = window.speechSynthesis;
+                this.voices = [];
+                this.selectedVoice = null;
+                this.useWebAPI = false;
+            }
+            
+            async speak(text, redirect = null) {
+                if (!text || typeof text !== 'string') {
+                    console.error("❌ TTS Error: Invalid text parameter:", text);
+                    return;
+                }
+                
+                console.log("🎤 Starting TTS (gTTS + pydub only):", text.substring(0, 50) + "...");
+                
+                return this.speakWithServer(text, redirect);
+            }
+            
+            async speakWithServer(text, redirect = null) {
+                try {
+                    console.log('🎤 Sử dụng server TTS (gTTS fallback)');
+                    
+                    if (isListening) {
+                        recognition.stop();
+                        isListening = false;
+                    }
+
+                    console.log("📡 Sending TTS request to server...");
+                    
+                    const response = await fetch("/api/tts", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ text })
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json().catch(() => ({}));
+                        const errorMsg = errorData.error || `TTS API error: ${response.status} ${response.statusText}`;
+                        throw new Error(errorMsg);
+                    }
+
+                    const data = await response.json();
+                    console.log("📡 Server TTS response:", data);
+                    
+                    if (data.error) {
+                        throw new Error(data.error);
+                    }
+                    
+                    if (data && data.url && typeof data.url === 'string') {
+                        if (currentAudio) {
+                            currentAudio.pause();
+                        }
+                        currentAudio = new Audio(data.url);
+
+                        currentAudio.onended = () => {
+                            debugLogger.speech("tts-ended", "Server TTS playback completed");
+                            isAudioPlaying = false;
+                            
+                            console.log("🔍 Server TTS ended, checking redirect:", redirect);
+                            if (redirect) {
+                                if (redirect === "/redirection") {
+                                    chatStatus.textContent = "🗺️ Đang hiển thị bản đồ chỉ đường...";
+                                    chatStatus.className = "chat-status";
+                                    
+                                    setTimeout(() => {
+                                        showDirectionsModal();
+                                        chatStatus.textContent = "🗺️ Bản đồ chỉ đường đã hiển thị";
+                                        chatStatus.className = "chat-status";
+                                    }, 1000);
+                                } else {
+                                    chatStatus.textContent = "🔄 Đang chuyển hướng...";
+                                    chatStatus.className = "chat-status";
+                                    
+                                    setTimeout(() => {
+                                        window.location.href = redirect;
+                                    }, 1000);
+                                }
+                            }
+                            
+                            isProcessing = false;
+                            currentTranscript = "";
+                            
+                            // Restart ngay khi audio kết thúc - thêm delay nhỏ để đảm bảo state đã được cập nhật
+                            if (isContinuousMode && (!redirect || redirect !== "/redirection")) {
+                                setTimeout(() => {
+                                    if (isContinuousMode && !isListening && !isProcessing && !isAudioPlaying && !isModalOpen) {
+                                        debugLogger.speech("restart-after-tts", "Restarting microphone immediately after server TTS ended");
+                                        startContinuousListening();
+                                    }
+                                }, 100);
+                            }
+                        };
+
+                        currentAudio.onplay = () => {
+                            debugLogger.speech("audio-play", "Server TTS audio started");
+                            isAudioPlaying = true;
+                            
+                            // DỪNG recognition ngay lập tức khi audio bắt đầu phát (tránh echo/feedback loop)
+                            if (isListening) {
+                                try {
+                                    recognition.stop();
+                                    isListening = false;
+                                    debugLogger.speech("stopped", "Microphone stopped immediately when audio started (prevent echo)");
+                                } catch (error) {
+                                    console.error('Error stopping recognition:', error);
+                                }
+                            }
+                            
+                            // Đảm bảo recognition không restart khi audio đang phát
+                            if (isContinuousMode) {
+                                chatStatus.textContent = "🔊 Đang trả lời...";
+                                chatStatus.className = "chat-status";
+                            }
+                        };
+
+                        if (!isMuted) {
+                            currentAudio.play();
+                            console.log("🔊 Server TTS started");
+                        } else {
+                            console.log("🔇 Audio muted, skipping playback");
+                            isAudioPlaying = false;
+                            isProcessing = false;
+                            currentTranscript = "";
+                            
+                            // Restart ngay khi audio muted - thêm delay nhỏ để đảm bảo state đã được cập nhật
+                            if (isContinuousMode && (!redirect || redirect !== "/redirection")) {
+                                setTimeout(() => {
+                                    if (isContinuousMode && !isListening && !isProcessing && !isAudioPlaying && !isModalOpen) {
+                                        debugLogger.speech("restart-after-tts", "Restarting microphone immediately after muted TTS");
+                                        startContinuousListening();
+                                    }
+                                }, 100);
+                            }
+                        }
+                    } else {
+                        throw new Error("No valid audio URL received from TTS service");
+                    }
+                    
+                } catch (error) {
+                    console.error("❌ Server TTS Error:", error);
+                    chatStatus.textContent = "❌ Lỗi TTS: " + error.message;
+                    chatStatus.className = "chat-status";
+                    
+                    // QUAN TRỌNG: Set isProcessing về false khi có lỗi
+                    isProcessing = false;
+                    currentTranscript = "";
+                    
+                    // Restart recognition nếu đang ở continuous mode
+                    if (isContinuousMode) {
+                        setTimeout(() => {
+                            if (isContinuousMode && !isListening && !isProcessing && !isAudioPlaying && !isModalOpen) {
+                                debugLogger.speech("restart-after-tts-error", "Restarting microphone after TTS error");
+                                startContinuousListening();
+                            }
+                        }, 500);
+                    }
+                }
+            }
+            
+            stop() {
+                this.synth.cancel();
+                if (currentAudio) {
+                    currentAudio.pause();
+                }
+            }
+        }
+
+        const smartTTS = new SmartTTS();
+
+        async function playTTS(text, redirect = null) {
+            await smartTTS.speak(text, redirect);
+        }
+
+        async function playAudioFromURL(audioUrl, redirect = null) {
+            try {
+                console.log("🔊 Playing audio from URL:", audioUrl);
+
+                if (isListening) {
+                    recognition.stop();
+                    isListening = false;
+                }
+
+                if (currentAudio) {
+                    currentAudio.pause();
+                }
+                
+                currentAudio = new Audio(audioUrl);
+
+                currentAudio.onended = () => {
+                    debugLogger.speech("audio-ended", "Audio playback completed");
+                    isAudioPlaying = false;
+                    
+                    if (redirect) {
+                        console.log("🔍 Audio ended, checking redirect:", redirect);
+                        
+                        if (redirect === "/redirection") {
+                            console.log("🗺️ Showing directions modal");
+                            chatStatus.textContent = "🗺️ Đang hiển thị bản đồ chỉ đường...";
+                            chatStatus.className = "chat-status";
+                            
+                            setTimeout(() => {
+                                showDirectionsModal();
+                                chatStatus.textContent = "🗺️ Bản đồ chỉ đường đã hiển thị";
+                                chatStatus.className = "chat-status";
+                                
+                                console.log("🗺️ Modal displayed, microphone restart delayed until modal closes");
+                            }, 1000);
+                        } else {
+                            chatStatus.textContent = "🔄 Đang chuyển hướng...";
+                            chatStatus.className = "chat-status";
+                            
+                            setTimeout(() => {
+                                console.log("🔄 Executing redirect to:", redirect);
+                                window.location.href = redirect;
+                            }, 1000);
+                        }
+                    }
+                    
+                    isProcessing = false;
+                    currentTranscript = "";
+                    
+                    // Restart ngay khi audio kết thúc - thêm delay nhỏ để đảm bảo state đã được cập nhật
+                    if (isContinuousMode && (!redirect || redirect !== "/redirection")) {
+                        setTimeout(() => {
+                            if (isContinuousMode && !isListening && !isProcessing && !isAudioPlaying && !isModalOpen) {
+                                debugLogger.speech("restart-after-audio", "Restarting microphone immediately after audio ended");
+                                startContinuousListening();
+                            }
+                        }, 100);
+                    } else if (redirect === "/redirection") {
+                        console.log("🗺️ Modal will be shown, microphone restart delayed until modal closes");
+                    }
+                };
+
+                currentAudio.onplay = () => {
+                    debugLogger.speech("audio-play", "Audio started playing, stopping microphone");
+                    isAudioPlaying = true;
+                    
+                    // DỪNG recognition ngay lập tức khi audio bắt đầu phát (tránh echo/feedback loop)
+                    if (isListening) {
+                        try {
+                            recognition.stop();
+                            isListening = false;
+                            debugLogger.speech("stopped", "Microphone stopped immediately when audio started (prevent echo)");
+                        } catch (error) {
+                            debugLogger.error("Error stopping recognition", error);
+                        }
+                    }
+                    
+                    // Đảm bảo recognition không restart khi audio đang phát
+                    if (isContinuousMode) {
+                        chatStatus.textContent = "🔊 Đang trả lời...";
+                        chatStatus.className = "chat-status";
+                    }
+                };
+
+                if (!isMuted) {
+                    currentAudio.play();
+                    console.log("🔊 Audio started");
+                } else {
+                    console.log("🔇 Audio muted, skipping playback");
+                    isAudioPlaying = false;
+                    isProcessing = false;
+                    currentTranscript = "";
+                    
+                    // Restart ngay khi audio muted - thêm delay nhỏ để đảm bảo state đã được cập nhật
+                    if (isContinuousMode && (!redirect || redirect !== "/redirection")) {
+                        setTimeout(() => {
+                            if (isContinuousMode && !isListening && !isProcessing && !isAudioPlaying && !isModalOpen) {
+                                debugLogger.speech("restart-after-audio", "Restarting microphone immediately after muted audio");
+                                startContinuousListening();
+                            }
+                        }, 100);
+                    }
+                }
+                
+            } catch (error) {
+                console.error("❌ Audio Error:", error);
+                chatStatus.textContent = "❌ Lỗi phát audio: " + error.message;
+                chatStatus.className = "chat-status";
+                
+                // QUAN TRỌNG: Set isProcessing về false khi có lỗi
+                isProcessing = false;
+                currentTranscript = "";
+                
+                // Restart recognition nếu đang ở continuous mode
+                if (isContinuousMode) {
+                    setTimeout(() => {
+                        if (isContinuousMode && !isListening && !isProcessing && !isAudioPlaying && !isModalOpen) {
+                            debugLogger.speech("restart-after-audio-error", "Restarting microphone after audio error");
+                            startContinuousListening();
+                        }
+                    }, 500);
+                }
+            }
+        }
+
+        async function processQuestion(transcript) {
+            let thinkingElement = null;
+            
+            if (isProcessing && currentTranscript === transcript) {
+                console.log("Already processing same transcript, ignoring duplicate");
+                return;
+            }
+
+            if (isListening) {
+                recognition.stop();
+                isListening = false;
+            }
+
+            isProcessing = true;
+            currentTranscript = transcript;
+            console.log("Processing started, microphone disabled, transcript:", transcript);
+
+            const existingMessage = chatMessages.querySelector('.message.user:last-child');
+            console.log("Processing transcript:", transcript);
+            
+            chatStatus.textContent = "⏳ Đang xử lý";
+            chatStatus.className = "chat-status";
+
+            console.log("🚀 Using STREAMING API for all requests");
+            await processQuestionNormal(transcript);
+        }
+
+        function startContinuousListening() {
+            debugLogger.speech("start", {
+                isListening,
+                isContinuousMode,
+                isProcessing,
+                audioPlaying: currentAudio && !currentAudio.paused
+            });
+            
+            if (isListening) {
+                debugLogger.speech("skip", "Already listening, skipping");
+                return;
+            }
+            
+            if (!isContinuousMode) {
+                debugLogger.speech("skip", "Not in continuous mode, skipping");
+                return;
+            }
+            
+            if (isProcessing) {
+                debugLogger.speech("skip", "Currently processing, skipping");
+                return;
+            }
+            
+            if (isAudioPlaying) {
+                debugLogger.speech("skip", "Audio still playing, waiting...");
+                setTimeout(() => startContinuousListening(), 500);
+                return;
+            }
+            
+            if (isModalOpen) {
+                debugLogger.speech("skip", "Modal is open, not restarting microphone");
+                return;
+            }
+            
+            if (currentAudio && !currentAudio.paused) {
+                debugLogger.speech("skip", "Audio still playing, waiting...");
+                setTimeout(() => startContinuousListening(), 500);
+                return;
+            }
+            
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ audio: true })
+                    .then(() => {
+                        debugLogger.speech("permission", "Microphone permission OK");
+                        
+                        setTimeout(() => {
+                            if (!isContinuousMode || isListening || isProcessing) {
+                                debugLogger.speech("skip", "State changed during permission check");
+                                return;
+                            }
+                            
+                            createNewRecognition();
+                            isListening = true;
+                            
+                            try {
+                                recognition.start();
+                                debugLogger.speech("started", "Recognition started successfully");
+                                
+                                chatStatus.textContent = "🎤 Đang lắng nghe tiếp...";
+                                chatStatus.className = "chat-status";
+                                
+                                silenceTimer = setTimeout(() => {
+                                    console.log("[START-LISTEN] Silence timer fired after recognition start");
+                                    console.log("[START-LISTEN] State - isContinuousMode:", isContinuousMode, "isListening:", isListening, "isModalOpen:", isModalOpen);
+                                    
+                                    if (isContinuousMode && !isListening && !isModalOpen) {
+                                        console.log("[START-LISTEN] Restarting recognition after silence (NOT stopping continuous mode)");
+                                        debugLogger.speech("silence-restart", "Restarting recognition after silence");
+                                        
+                                        // Chỉ restart recognition, không stop continuous mode
+                                        startContinuousListening();
+                                    } else {
+                                        console.log("[START-LISTEN] Skipping restart - conditions not met");
+                                    }
+                                }, 5000);
+                                
+                            } catch (error) {
+                                debugLogger.error("Error starting recognition", error);
+                                isListening = false;
+                            }
+                        }, 200);
+                    })
+                    .catch((error) => {
+                        debugLogger.error("Microphone permission denied", error);
+                        chatStatus.textContent = "❌ Cần quyền truy cập microphone";
+                        chatStatus.className = "chat-status";
+                    });
+            } else {
+                debugLogger.speech("create", "Creating new recognition...");
+                
+                setTimeout(() => {
+                    if (!isContinuousMode || isListening || isProcessing) {
+                        debugLogger.speech("skip", "State changed during creation");
+                        return;
+                    }
+                    
+                    createNewRecognition();
+                    isListening = true;
+                    
+                    try {
+                        recognition.start();
+                        debugLogger.speech("started", "Recognition started successfully");
+                        
+                        chatStatus.textContent = "🎤 Đang lắng nghe tiếp...";
+                        chatStatus.className = "chat-status";
+                        
+                        silenceTimer = setTimeout(() => {
+                            console.log("[START-LISTEN] Silence timer fired after recognition start (branch 2)");
+                            console.log("[START-LISTEN] State - isContinuousMode:", isContinuousMode, "isListening:", isListening, "isModalOpen:", isModalOpen);
+                            
+                            if (isContinuousMode && !isListening && !isModalOpen) {
+                                console.log("[START-LISTEN] Restarting recognition after silence (NOT stopping continuous mode)");
+                                debugLogger.speech("silence-restart", "Restarting recognition after silence");
+                                
+                                // Chỉ restart recognition, không stop continuous mode
+                                startContinuousListening();
+                            } else {
+                                console.log("[START-LISTEN] Skipping restart - conditions not met");
+                            }
+                        }, 5000);
+                        
+                    } catch (error) {
+                        debugLogger.error("Error starting recognition", error);
+                        isListening = false;
+                    }
+                }, 200);
+            }
+        }
+
+        function goToEvaluation() {
+            window.location.href = "/evaluation";
+        }
+
+        function goToSchedule() {
+            window.location.href = "/schedule";
+        }
+
+        async function goToHome() {
+            chatStatus.textContent = "🔄 Đang quay về trang chủ...";
+            chatStatus.className = "chat-status";
+
+            clearChatHistory();
+            displayChatHistory([]);
+
+            chatStatus.textContent = "✅ Đã xóa lịch sử, đang chuyển trang...";
+            chatStatus.className = "chat-status";
+
+            setTimeout(() => {
+                window.location.href = "/";  // Về pre-start (idle screen)
+            }, 500);
+        }
+
+        // Functions for directions modal
+        function showDirectionsModal() {
+            document.getElementById('directionsModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            isModalOpen = true;
+            console.log("🗺️ Directions modal opened, microphone will not restart");
+        }
+
+        function hideDirectionsModal() {
+            document.getElementById('directionsModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            isModalOpen = false;
+            
+            if (isContinuousMode && !isListening && !isProcessing && !isAudioPlaying) {
+                console.log("🗺️ Modal closed, restarting microphone...");
+                setTimeout(() => {
+                    startContinuousListening();
+                }, 500);
+            }
+        }
+
+        function initDirectionsModal() {
+            const directionsModal = document.getElementById('directionsModal');
+            const closeButton = directionsModal.querySelector('.close-button');
+            const closeModalBtn = document.getElementById('closeDirectionsModal');
+            
+            if (closeButton) {
+                closeButton.onclick = hideDirectionsModal;
+            }
+            
+            if (closeModalBtn) {
+                closeModalBtn.onclick = hideDirectionsModal;
+            }
+            
+            window.onclick = function(event) {
+                if (event.target === directionsModal) {
+                    hideDirectionsModal();
+                }
+            }
+        }
+
+        initDirectionsModal();
+    </script>
+
+    <!-- Modal timeout riêng cho start_new.html -->
+    <div id="timeout-modal" class="fixed inset-0" style="display: none;">
+        <div style="
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 99999;
+        ">
+            <div style="
+                background: #ffffff;
+                padding: 24px 32px;
+                border-radius: 16px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+                text-align: center;
+                max-width: 420px;
+                width: 100%;
+            ">
+                <h2 style="
+                    font-size: 24px;
+                    font-weight: 700;
+                    color: #2C1810;
+                    margin-bottom: 16px;
+                ">
+                    Bạn có còn đó không?
+                </h2>
+                <p style="
+                    font-size: 18px;
+                    color: #333333;
+                    margin-bottom: 20px;
+                ">
+                    Phiên sẽ tự động kết thúc sau
+                    <span id="timeout-counter" style="font-weight: 700; color: #d32f2f;">15</span> giây.
+                </p>
+                <button id="timeout-reset-btn" style="
+                    width: 100%;
+                    background: #009a49;
+                    color: #ffffff;
+                    padding: 12px 16px;
+                    border: none;
+                    border-radius: 10px;
+                    font-size: 18px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+                ">
+                    Tôi vẫn ở đây
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Timeout warning system mới, chỉ dùng cho start_new.html
+        (function initStartNewTimeout() {
+            const INACTIVITY_TIMEOUT = 600000;   // 60 giây không thao tác sẽ hiện modal
+            const COUNTDOWN_SECONDS = 15;       // 15 giây đếm ngược trước khi về trang chủ
+
+            const timeoutModal = document.getElementById('timeout-modal');
+            const timeoutResetBtn = document.getElementById('timeout-reset-btn');
+            const timeoutCounterEl = document.getElementById('timeout-counter');
+
+            if (!timeoutModal || !timeoutCounterEl) {
+                console.warn('Timeout modal elements not found on start_new.html');
+                return;
+            }
+
+            let inactivityTimer = null;
+            let countdownTimer = null;
+            let redirectTimer = null;
+
+            function hideTimeoutModal() {
+                // Ẩn hoàn toàn modal bằng inline style, bỏ qua mọi class CSS
+                timeoutModal.style.cssText = 'display: none !important;';
+            }
+
+            function startCountdown() {
+                let remaining = COUNTDOWN_SECONDS;
+                timeoutCounterEl.textContent = remaining;
+
+                countdownTimer = setInterval(() => {
+                    remaining -= 1;
+                    timeoutCounterEl.textContent = remaining;
+
+                    if (remaining <= 0) {
+                        clearInterval(countdownTimer);
+                        window.location.href = '/';
+                    }
+                }, 1000);
+
+                redirectTimer = setTimeout(() => {
+                    window.location.href = '/';
+                }, COUNTDOWN_SECONDS * 1000);
+            }
+
+            function showTimeoutModal() {
+                // Hủy timer cũ nếu có
+                clearTimeout(inactivityTimer);
+
+                // Bỏ mọi style cũ và set lại style cực mạnh để hiển thị, bỏ qua Tailwind/CSS khác
+                timeoutModal.removeAttribute('style');
+                timeoutModal.style.cssText = `
+                    position: fixed !important;
+                    inset: 0 !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    background: rgba(0, 0, 0, 0.75) !important;
+                    z-index: 99999 !important;
+                    opacity: 1 !important;
+                    visibility: visible !important;
+                `;
+
+                // Bắt đầu đếm ngược
+                startCountdown();
+            }
+
+            function clearAllTimers() {
+                clearTimeout(inactivityTimer);
+                clearTimeout(redirectTimer);
+                clearInterval(countdownTimer);
+            }
+
+            function resetInactivityTimer() {
+                // Nếu modal đang mở, ẩn đi và dừng đếm ngược
+                if (timeoutModal.style.display !== 'none') {
+                    hideTimeoutModal();
+                    clearAllTimers();
+                } else {
+                    clearTimeout(inactivityTimer);
+                }
+
+                inactivityTimer = setTimeout(showTimeoutModal, INACTIVITY_TIMEOUT);
+            }
+
+            // Nút "Tôi vẫn ở đây" -> reset lại timer
+            if (timeoutResetBtn) {
+                timeoutResetBtn.addEventListener('click', resetInactivityTimer);
+            }
+
+            // Theo yêu cầu: chỉ track touchstart (kiosk / màn hình cảm ứng)
+            document.addEventListener('touchstart', () => {
+                resetInactivityTimer();
+            }, { passive: true });
+
+            // Khởi động lần đầu
+            resetInactivityTimer();
+        })();
+    </script>
+</body>
+</html>
+

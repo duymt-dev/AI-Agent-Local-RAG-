@@ -1,0 +1,500 @@
+<!-- Overlay -->
+<div id="keyboardOverlay" class="keyboard-overlay" style="display: none;"></div>
+
+<!-- Virtual Keyboard Component -->
+<div id="virtualKeyboard" class="virtual-keyboard" style="display: none;">
+    <div class="keyboard-container">
+        <div class="keyboard-header">
+            <h3 class="keyboard-title">Vui lòng nhập nội dung</h3>
+            <button class="keyboard-close" onclick="hideVirtualKeyboard()">&times;</button>
+        </div>
+
+        <!-- Display current input content -->
+        <div class="keyboard-display">
+            <input type="text" id="keyboardDisplay" placeholder="Nội dung đang nhập..." readonly>
+        </div>
+
+        <!-- Keyboard Layout -->
+        <div class="keyboard-layout">
+            <!-- Number Row -->
+            <div class="keyboard-row">
+                <button class="key number-key" data-key="1">1</button>
+                <button class="key number-key" data-key="2">2</button>
+                <button class="key number-key" data-key="3">3</button>
+                <button class="key number-key" data-key="4">4</button>
+                <button class="key number-key" data-key="5">5</button>
+                <button class="key number-key" data-key="6">6</button>
+                <button class="key number-key" data-key="7">7</button>
+                <button class="key number-key" data-key="8">8</button>
+                <button class="key number-key" data-key="9">9</button>
+                <button class="key number-key" data-key="0">0</button>
+                <button class="key special-char-key" data-key=".">.</button>
+                <button class="key special-char-key" data-key="@">@</button>
+            </div>
+
+            <!-- First Letter Row -->
+            <div class="keyboard-row">
+                <button class="key letter-key" data-key="q">Q</button>
+                <button class="key letter-key" data-key="w">W</button>
+                <button class="key letter-key" data-key="e">E</button>
+                <button class="key letter-key" data-key="r">R</button>
+                <button class="key letter-key" data-key="t">T</button>
+                <button class="key letter-key" data-key="y">Y</button>
+                <button class="key letter-key" data-key="u">U</button>
+                <button class="key letter-key" data-key="i">I</button>
+                <button class="key letter-key" data-key="o">O</button>
+                <button class="key letter-key" data-key="p">P</button>
+            </div>
+
+            <!-- Second Letter Row -->
+            <div class="keyboard-row">
+                <button class="key letter-key" data-key="a">A</button>
+                <button class="key letter-key" data-key="s">S</button>
+                <button class="key letter-key" data-key="d">D</button>
+                <button class="key letter-key" data-key="f">F</button>
+                <button class="key letter-key" data-key="g">G</button>
+                <button class="key letter-key" data-key="h">H</button>
+                <button class="key letter-key" data-key="j">J</button>
+                <button class="key letter-key" data-key="k">K</button>
+                <button class="key letter-key" data-key="l">L</button>
+            </div>
+
+            <!-- Third Letter Row -->
+            <div class="keyboard-row">
+                <button class="key letter-key" data-key="z">Z</button>
+                <button class="key letter-key" data-key="x">X</button>
+                <button class="key letter-key" data-key="c">C</button>
+                <button class="key letter-key" data-key="v">V</button>
+                <button class="key letter-key" data-key="b">B</button>
+                <button class="key letter-key" data-key="n">N</button>
+                <button class="key letter-key" data-key="m">M</button>
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="keyboard-row">
+                <button class="key special-key" data-key="backspace">Xóa</button>
+                <button class="key special-key clear-key" data-key="clear">Xóa hết</button>
+                <button class="key special-key space-key" data-key="space">Space</button>
+                <button class="key special-key confirm-key" data-key="enter">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .keyboard-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        z-index: 9998;
+        display: none;
+    }
+
+    .virtual-keyboard {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 9999;
+        background: transparent;
+        padding: 10px;
+        animation: slideUp 0.3s ease-out;
+        pointer-events: none;
+    }
+
+    @keyframes slideUp {
+        from {
+            transform: translateY(100%);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .keyboard-container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 15px;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.3);
+        pointer-events: auto;
+    }
+
+    .keyboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e9ecef;
+    }
+
+    .keyboard-title {
+        font-size: 20px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .keyboard-close {
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .keyboard-close:hover {
+        background: #c82333;
+    }
+
+    .keyboard-display {
+        margin-bottom: 18px;
+    }
+
+    .keyboard-display input {
+        width: 100%;
+        padding: 18px;
+        font-size: 20px;
+        border: 3px solid #000000;
+        border-radius: 10px;
+        background: #ffffff;
+        text-align: left;
+        color: #000000;
+        font-weight: 600;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        min-height: 60px;
+        word-wrap: break-word;
+    }
+
+    .keyboard-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .keyboard-row {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .key {
+        min-width: 55px;
+        height: 55px;
+        border: 2px solid #000000;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #000000;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        user-select: none;
+    }
+
+    .key:hover {
+        background: #f0f0f0;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .key:active {
+        transform: translateY(0);
+        background: #e0e0e0;
+    }
+
+    .number-key {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    .number-key:hover {
+        background: #f0f0f0;
+    }
+
+    .letter-key {
+        background: #ffffff;
+        color: #000000;
+    }
+
+    .letter-key:hover {
+        background: #f0f0f0;
+    }
+
+    .special-key {
+        background: #ffffff;
+        color: #000000;
+        min-width: 80px;
+        font-size: 16px;
+    }
+
+    .special-key:hover {
+        background: #f0f0f0;
+    }
+
+    .clear-key {
+        min-width: 110px;
+    }
+
+    .special-char-key {
+        background: #ffffff;
+        color: #000000;
+        min-width: 55px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .special-char-key:hover {
+        background: #f0f0f0;
+    }
+
+    .space-key {
+        min-width: 180px;
+        font-size: 16px;
+    }
+
+    .confirm-key {
+        background: #5dceff;
+        color: #000000;
+        min-width: 140px;
+        border: 2px solid #000000;
+        font-size: 18px;
+    }
+
+    .confirm-key:hover {
+        background: #44c4ff;
+    }
+
+    .vietnamese-row {
+        background: rgba(210, 105, 30, 0.1);
+        padding: 5px;
+        border-radius: 8px;
+    }
+
+    /* Enhanced Responsive Design */
+    @media (max-width: 768px) {
+        .virtual-keyboard {
+            padding: 10px;
+        }
+
+        .keyboard-container {
+            padding: 15px;
+        }
+
+        .key {
+            min-width: 50px;
+            height: 52px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .special-key {
+            min-width: 70px;
+            font-size: 14px;
+        }
+
+        .clear-key {
+            min-width: 95px;
+        }
+
+        .special-char-key {
+            min-width: 50px;
+            font-size: 18px;
+        }
+
+        .confirm-key {
+            min-width: 120px;
+            font-size: 16px;
+        }
+
+        .keyboard-display input {
+            font-size: 18px;
+            padding: 20px;
+            min-height: 65px;
+        }
+
+        .keyboard-title {
+            font-size: 18px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .virtual-keyboard {
+            padding: 8px;
+        }
+
+        .keyboard-container {
+            padding: 12px;
+        }
+
+        .key {
+            min-width: 45px;
+            height: 48px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .special-key {
+            min-width: 60px;
+            font-size: 12px;
+        }
+
+        .clear-key {
+            min-width: 80px;
+        }
+
+        .special-char-key {
+            min-width: 45px;
+            font-size: 16px;
+        }
+
+        .confirm-key {
+            min-width: 100px;
+            font-size: 14px;
+        }
+
+        .keyboard-row {
+            gap: 3px;
+        }
+
+        .keyboard-layout {
+            gap: 6px;
+        }
+
+        .keyboard-display input {
+            font-size: 16px;
+            padding: 16px;
+            min-height: 58px;
+        }
+
+        .keyboard-title {
+            font-size: 16px;
+        }
+    }
+
+    /* Touch-friendly enhancements */
+    @media (hover: none) and (pointer: coarse) {
+        .key {
+            min-height: 55px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .key:active {
+            background: #e0e0e0;
+            color: #000000;
+            transform: scale(0.95);
+        }
+
+        .special-key:active {
+            background: #e0e0e0;
+            color: #000000;
+        }
+
+        .confirm-key:active {
+            background: #e0e0e0;
+            color: #000000;
+        }
+    }
+</style>
+<script>
+    // Virtual Keyboard JavaScript
+    let currentInput = null;
+    let isCapsActive = true;
+
+    // Show virtual keyboard
+    function showVirtualKeyboard(inputElement) {
+        currentInput = inputElement;
+        document.getElementById('virtualKeyboard').style.display = 'block';
+        document.getElementById('keyboardOverlay').style.display = 'block';
+
+        const display = document.getElementById('keyboardDisplay');
+        if (display) display.value = inputElement.value || '';
+        setTimeout(() => inputElement.focus(), 100);
+    }
+
+    // Hide virtual keyboard
+    function hideVirtualKeyboard() {
+        document.getElementById('virtualKeyboard').style.display = 'none';
+        document.getElementById('keyboardOverlay').style.display = 'none';
+        currentInput = null;
+    }
+
+    // Handle key press
+    function handleKeyPress(key) {
+        if (!currentInput) return;
+        const display = document.getElementById('keyboardDisplay');
+
+        switch (key) {
+            case 'backspace':
+                currentInput.value = currentInput.value.slice(0, -1); break;
+            case 'clear':
+                currentInput.value = ''; break;
+            case 'space':
+                currentInput.value += ' '; break;
+            case 'enter':
+                currentInput.dispatchEvent(new Event('change', { bubbles: true }));
+                hideVirtualKeyboard(); return;
+            case '@':
+            case '.':
+            case ',':
+                currentInput.value += key; break;
+            default:
+                currentInput.value += key.toUpperCase(); break;
+        }
+
+        if (display) display.value = currentInput.value;
+        currentInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    // Initialize virtual keyboard
+    function initVirtualKeyboard() {
+        // Keys
+        document.querySelectorAll('.key').forEach(key => {
+            key.addEventListener('click', function () {
+                handleKeyPress(this.getAttribute('data-key'));
+            });
+        });
+
+        // Inputs
+        const inputSelectors = 'input[type="text"], input[type="tel"], input[type="email"], textarea';
+        document.querySelectorAll(inputSelectors).forEach(input => {
+            input.addEventListener('focus', () => showVirtualKeyboard(input));
+        });
+
+        // Overlay click closes keyboard
+        document.getElementById('keyboardOverlay').addEventListener('click', hideVirtualKeyboard);
+    }
+    function handleOutsideClick(event) {
+        const keyboard = document.getElementById('virtualKeyboard');
+        if (!keyboard || keyboard.style.display === 'none') return;
+        if (keyboard.contains(event.target)) return;
+        hideVirtualKeyboard();
+    }
+
+    document.addEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('touchstart', handleOutsideClick);
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            hideVirtualKeyboard();
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', initVirtualKeyboard);
+</script>
+

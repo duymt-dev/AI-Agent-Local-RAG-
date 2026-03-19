@@ -1,0 +1,28 @@
+
+# Huy động vốn
+
+Ngân hàng Hợp tác xã Việt Nam nhận tiền gửi điều hòa từ QTDND với mức lãi suất linh hoạt, bám sát lãi suất thị trường và điều chỉnh để hỗ trợ tối đa QTDND.
+
+- Tiền gửi điều hòa vốn gồm 2 loại:
+
++ Tiền gửi thông thường.
+
++ Tiền gửi qua phương tiện điện tử trên hệ thống Cf-ebank.
+
+- Kỳ hạn gửi tiền:
+
++ Không kỳ hạn.
+
++ Có kỳ hạn.
+
+- Hình thức trả lãi:
+
++ Trả lãi trước.
+
++ Trả lãi cuối kỳ.
+
++ Trả lãi hàng tháng.
+
++ Trả lãi hàng quý.
+---
+

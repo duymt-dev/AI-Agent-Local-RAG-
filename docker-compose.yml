@@ -1,0 +1,90 @@
+version: '3.8'
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+      - OLLAMA_PORT=11434
+    volumes:
+      - ollama_data:/root/.ollama
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        echo "Starting Ollama server..."
+        ollama serve > /tmp/ollama.log 2>&1 &
+        SERVER_PID=$$!
+        
+        echo "Waiting for Ollama to be ready..."
+        for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+          sleep 2
+          if ollama list > /dev/null 2>&1; then
+            echo "Ollama server is ready!"
+            break
+          fi
+          echo "Still waiting... ($$i/15)"
+        done
+        
+        echo "Checking for qwen3:1.7b model..."
+        if ! ollama list | grep -q "qwen3:1.7b"; then
+          echo "Pulling qwen3:1.7b model (this may take 5-10 minutes)..."
+          ollama pull qwen3:1.7b
+          echo "Model qwen3:1.7b pulled successfully!"
+        else
+          echo "Model qwen3:1.7b already exists, skipping pull."
+        fi
+        
+        echo "Ollama setup complete and ready!"
+        wait $$SERVER_PID
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+        delay: 10s
+        max_attempts: 3
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 180s
+
+  bamboo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: duymt3/bamboo-coopbank-v5:latest
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - DEBUG=True
+      - PORT=5000
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      - ollama
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 1G
+          cpus: '0.5'
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:5000/api/config', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  ollama_data:

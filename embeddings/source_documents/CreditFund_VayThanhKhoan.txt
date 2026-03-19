@@ -1,0 +1,13 @@
+
+
+# Cho vay xử lý khó khăn tạm thời về thanh khoản
+
+Mục đích:
+
+Ngân hàng Hợp tác xã Việt Nam cho vay xử lý khó khan tạm thời về thanh khoản nhằm hỗ trợ QTDND chi trả tiền gửi cho thành viên và khách hàng gửi tiền.
+
+Thời hạn cho vay:
+
+Cho vay ngắn hạn.
+---
+

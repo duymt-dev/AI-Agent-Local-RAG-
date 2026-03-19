@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đánh giá dịch vụ - Co-opBank</title>
+    <link rel="icon" type="image/jpeg" href="/static/img/006-Logo-PNG-FILE-NganHang-CoopBank.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="/static/img/006-Logo-PNG-FILE-NganHang-CoopBank.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .robot-screen {
+            background-color: transparent;
+            backdrop-filter: none;
+        }
+        .brand-blue { background-color: #004a99; }
+        .brand-blue-text { color: #004a99; }
+        .brand-green { background-color: #009a49; }
+        .brand-green-text { color: #009a49; }
+        .required {
+            color: #e74c3c;
+        }
+        
+        /* Grid container để đảm bảo các mục tương ứng ngang nhau */
+        .grid-rows-3 {
+            grid-template-rows: repeat(3, auto);
+        }
+        .grid-rows-3 > div {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .star-rating-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            background-color: rgba(0, 0, 0, 0.5
+        );
+            border-radius: 8px;
+            backdrop-filter: blur(10    px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            min-height: 100px;
+        }
+        .star-rating-item label {
+            display: block;
+            margin-bottom: 0.25rem;
+            text-align: center;
+        }
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: center;
+            gap: 0.15rem;
+            align-items: center;
+        }
+        .star-rating input[type="radio"] {
+            display: none;
+        }
+        .star-rating label {
+            font-size: 2.25rem;
+            color: #d1d5db;
+            cursor: pointer;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+        .star-rating input[type="radio"]:checked ~ label,
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            color: #f59e0b;
+        }
+        .star-rating input[type="radio"]:checked + label {
+            color: #f59e0b;
+        }
+        .star-rating label.active {
+            color: #f59e0b !important;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 20px;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        .error-message.api-error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 0.5rem;
+            border-radius: 4px;
+            border: 1px solid #f5c6cb;
+            margin-top: 0.5rem;
+            font-size: 20px;
+        }
+        
+        /* Tăng cỡ chữ thêm 2px cho tất cả các phần tử */
+        header {
+            position: relative;
+        }
+        header button {
+            font-size: 1.5rem !important;
+            font-weight: bold !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        header h1 {
+            font-size: 1.5rem !important;
+            font-weight: bold;
+            text-align: center;
+            flex: 1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .text-lg {
+            font-size: 21px !important;
+        }
+        .text-sm {
+            font-size: 21px !important;
+        }
+        /* Text trong cột phải (giảm thêm 2px từ 23px xuống 21px) */
+        .feedback-info-column .text-xs,
+        .feedback-info-column .text-sm {
+            font-size: 21px !important;
+        }
+        
+        /* Đảm bảo các mục trong cột phải có cùng chiều cao với cột trái */
+        .feedback-info-column {
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        .text-base {
+            font-size: 22px !important;
+        }
+        input[type="text"],
+        input[type="tel"],
+        textarea {
+            font-size: 22px !important;
+        }
+        /* Tăng chiều cao ô Họ và tên và Số điện thoại ~x3 (để đáy box ngang với cột trái) */
+        #ho_ten_fb,
+        #sdt_fb,
+        #gop_y {
+            height: 6rem;
+        }
+        button {
+            font-size: 21px !important;
+        }
+        
+        /* Thêm viền đen cho text trắng không nằm trong box */
+        main label,
+        main p,
+        main .text-gray-700,
+        main .text-gray-800,
+        main .text-gray-600,
+        main .text-gray-500 {
+            color: #ffffff !important;
+            text-shadow: 
+                -0.5px -0.5px 0 #000000,
+                0.5px -0.5px 0 #000000,
+                -0.5px 0.5px 0 #000000,
+                0.5px 0.5px 0 #000000;
+        }
+        
+        /* Loại trừ text trong các box có background trắng và form elements */
+        header label,
+        header p,
+        input,
+        textarea,
+        select,
+        .bg-white label,
+        .bg-white p,
+        .bg-white .text-gray-700,
+        .bg-white .text-gray-800,
+        .required {
+            text-shadow: none !important;
+        }
+        
+        /* Cột phải: Label và text có chữ trắng viền đen */
+        .feedback-info-column label,
+        .feedback-info-column p {
+            color: #ffffff !important;
+            text-shadow: 
+                -0.5px -0.5px 0 #000000,
+                0.5px -0.5px 0 #000000,
+                -0.5px 0.5px 0 #000000,
+                0.5px 0.5px 0 #000000;
+        }
+        
+        /* Loại trừ input và textarea trong cột phải khỏi text trắng viền đen */
+        .feedback-info-column input,
+        .feedback-info-column textarea {
+            color: inherit !important;
+            text-shadow: none !important;
+        }
+
+        /* Timeout warning modal helper */
+        #timeout-modal {
+            z-index: 9999 !important;
+            position: fixed !important;
+        }
+
+        #timeout-modal.hidden {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+        }
+
+        #timeout-modal.active:not(.hidden) {
+            display: flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+    </style>
+    {% include 'background.html' %}
+</head>
+<body class="surface-overlay min-h-screen m-0 p-0 overflow-hidden">
+    <div class="robot-screen w-full h-screen flex flex-col">
+        <!-- Header -->
+        <header class="p-3 bg-white shadow-md flex items-center justify-center relative">
+            <button onclick="goHome()" class="text-2xl brand-blue-text px-2 mr-3 hover:opacity-70 transition-opacity absolute left-3">← Quay Lại</button>
+            <h1 class="text-xl font-bold brand-blue-text text-center flex-1">Đánh giá dịch vụ</h1>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-4 overflow-y-auto flex justify-center">
+            <form id="evaluationForm" class="w-full max-w-5xl mx-auto">
+                <div class="grid grid-cols-2 gap-6 grid-rows-3">
+                    <!-- Hàng 1: Tính năng AI Robot - Họ và tên -->
+                    <div class="star-rating-item">
+                        <label class="text-sm font-medium text-gray-700">Tính năng AI Robot <span class="required">*</span></label>
+                        <div class="star-rating">
+                            <input type="radio" id="s1-5" name="rating1" value="5" required><label for="s1-5">★</label>
+                            <input type="radio" id="s1-4" name="rating1" value="4"><label for="s1-4">★</label>
+                            <input type="radio" id="s1-3" name="rating1" value="3"><label for="s1-3">★</label>
+                            <input type="radio" id="s1-2" name="rating1" value="2"><label for="s1-2">★</label>
+                            <input type="radio" id="s1-1" name="rating1" value="1"><label for="s1-1">★</label>
+                        </div>
+                    </div>
+                    <div class="feedback-info-column">
+                        <label for="ho_ten_fb" class="text-xs font-medium text-gray-700">Họ và tên <span class="required">*</span></label>
+                        <input type="text" id="ho_ten_fb" name="ho_ten_fb" class="w-full p-2 border border-gray-300 rounded-lg mt-1" required>
+                    </div>
+                    
+                    <!-- Hàng 2: Câu trả lời của AI Robot - Số điện thoại -->
+                    <div class="star-rating-item">
+                        <label class="text-sm font-medium text-gray-700">Câu trả lời của AI Robot <span class="required">*</span></label>
+                        <div class="star-rating">
+                            <input type="radio" id="s2-5" name="rating2" value="5" required><label for="s2-5">★</label>
+                            <input type="radio" id="s2-4" name="rating2" value="4"><label for="s2-4">★</label>
+                            <input type="radio" id="s2-3" name="rating2" value="3"><label for="s2-3">★</label>
+                            <input type="radio" id="s2-2" name="rating2" value="2"><label for="s2-2">★</label>
+                            <input type="radio" id="s2-1" name="rating2" value="1"><label for="s2-1">★</label>
+                        </div>
+                    </div>
+                    <div class="feedback-info-column">
+                        <label for="sdt_fb" class="text-xs font-medium text-gray-700">Số điện thoại <span class="required">*</span></label>
+                        <input type="tel" id="sdt_fb" name="sdt_fb" class="w-full p-2 border border-gray-300 rounded-lg mt-1" inputmode="numeric" required>
+                    </div>
+                    
+                    <!-- Hàng 3: Thời gian phản hồi của AI Robot - Nội dung góp ý -->
+                    <div class="star-rating-item">
+                        <label class="text-sm font-medium text-gray-700">Thời gian phản hồi của AI Robot <span class="required">*</span></label>
+                        <div class="star-rating">
+                            <input type="radio" id="s3-5" name="rating3" value="5" required><label for="s3-5">★</label>
+                            <input type="radio" id="s3-4" name="rating3" value="4"><label for="s3-4">★</label>
+                            <input type="radio" id="s3-3" name="rating3" value="3"><label for="s3-3">★</label>
+                            <input type="radio" id="s3-2" name="rating3" value="2"><label for="s3-2">★</label>
+                            <input type="radio" id="s3-1" name="rating3" value="1"><label for="s3-1">★</label>
+                        </div>
+                    </div>
+                    <div class="feedback-info-column">
+                        <label for="gop_y" class="text-xs font-medium text-gray-700 block mb-1">Nội dung góp ý</label>
+                        <textarea id="gop_y" name="gop_y" rows="2" class="w-full p-2 border border-gray-300 rounded-lg" placeholder="Xin cho chúng tôi biết trải nghiệm của bạn..."></textarea>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-6 mt-4">
+                    <button type="button" onclick="goToChat()" class="w-full brand-blue text-white py-3 rounded-lg font-semibold text-lg shadow hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                        <i class="fas fa-robot"></i> Trò chuyện AI
+                    </button>
+                    <button type="submit" id="submitBtn" class="w-full brand-green text-white py-3 rounded-lg font-semibold text-lg shadow hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                        <i class="fas fa-paper-plane"></i> Gửi đánh giá
+                    </button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    {% include 'modals/thanks_evaluation.html' %}
+
+    <script>
+        let ratings = {
+            rating1: 0, // Tính năng AI Robot
+            rating2: 0, // Câu trả lời của AI Robot
+            rating3: 0  // Thời gian phản hồi của AI Robot
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Xử lý tất cả các nhóm đánh giá sao
+            const ratingGroups = ['rating1', 'rating2', 'rating3'];
+            
+            ratingGroups.forEach((ratingName, groupIndex) => {
+                const radios = document.querySelectorAll(`input[name="${ratingName}"]`);
+                radios.forEach((radio) => {
+                    radio.addEventListener('change', () => {
+                        if (radio.checked) {
+                            ratings[ratingName] = parseInt(radio.value);
+                            updateStarColors(ratingName, parseInt(radio.value));
+                        }
+                    });
+                });
+            });
+            
+            // Hover effect cho sao
+            document.querySelectorAll('.star-rating').forEach(ratingGroup => {
+                const labels = ratingGroup.querySelectorAll('label');
+                labels.forEach((label, index) => {
+                    label.addEventListener('mouseenter', () => {
+                        const ratingValue = 5 - index; // Vì row-reverse
+                        highlightStars(ratingGroup, ratingValue);
+                    });
+                });
+                
+                ratingGroup.addEventListener('mouseleave', () => {
+                    const ratingName = ratingGroup.querySelector('input[type="radio"]').name;
+                    const currentRating = ratings[ratingName] || 0;
+                    if (currentRating > 0) {
+                        updateStarColors(ratingName, currentRating);
+                    } else {
+                        resetStarColors(ratingGroup);
+                    }
+                });
+            });
+
+            // Xử lý input số điện thoại
+            const phoneInput = document.getElementById('sdt_fb');
+            if (phoneInput) {
+                phoneInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length > 11) {
+                        value = value.substring(0, 11);
+                    }
+                    e.target.value = value;
+                });
+            }
+        });
+        
+        function updateStarColors(ratingName, ratingValue) {
+            const radios = document.querySelectorAll(`input[name="${ratingName}"]`);
+            if (radios.length === 0) return;
+            
+            const ratingGroup = radios[0].closest('.star-rating');
+            if (!ratingGroup) return;
+            
+            const labels = ratingGroup.querySelectorAll('label');
+            
+            labels.forEach((label, index) => {
+                label.classList.remove('active');
+                const starValue = 5 - index; // Vì row-reverse
+                if (starValue <= ratingValue) {
+                    label.classList.add('active');
+                }
+            });
+        }
+        
+        function highlightStars(ratingGroup, ratingValue) {
+            const labels = ratingGroup.querySelectorAll('label');
+            labels.forEach((label, index) => {
+                label.classList.remove('active');
+                const starValue = 5 - index; // Vì row-reverse
+                if (starValue <= ratingValue) {
+                    label.classList.add('active');
+                }
+            });
+        }
+        
+        function resetStarColors(ratingGroup) {
+            const labels = ratingGroup.querySelectorAll('label');
+            labels.forEach(label => label.classList.remove('active'));
+        }
+
+        document.getElementById('evaluationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            submitEvaluation();
+        });
+
+        async function submitEvaluation() {
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+
+            // Validation cho các đánh giá sao
+            if (ratings.rating1 === 0) {
+                alert('Vui lòng đánh giá Tính năng AI Robot');
+                document.querySelector('input[name="rating1"]').closest('.star-rating-item').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            if (ratings.rating2 === 0) {
+                alert('Vui lòng đánh giá Câu trả lời của AI Robot');
+                document.querySelector('input[name="rating2"]').closest('.star-rating-item').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            if (ratings.rating3 === 0) {
+                alert('Vui lòng đánh giá Thời gian phản hồi của AI Robot');
+                document.querySelector('input[name="rating3"]').closest('.star-rating-item').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            // Validation
+            const hoTen = document.getElementById('ho_ten_fb').value.trim();
+            const sdt = document.getElementById('sdt_fb').value.trim();
+            
+            if (!hoTen) {
+                alert('Vui lòng nhập Họ và tên');
+                document.getElementById('ho_ten_fb').focus();
+                return;
+            }
+            
+            if (!sdt) {
+                alert('Vui lòng nhập Số điện thoại');
+                document.getElementById('sdt_fb').focus();
+                return;
+            }
+            
+            // Validate số điện thoại (ít nhất 10 số)
+            if (sdt.length < 10) {
+                alert('Số điện thoại phải có ít nhất 10 chữ số');
+                document.getElementById('sdt_fb').focus();
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang gửi...';
+
+            try {
+                // Tính điểm trung bình từ 3 đánh giá
+                const avgRating = Math.round(
+                    (ratings.rating1 + ratings.rating2 + ratings.rating3) / 3
+                ) || 0;
+
+                const formData = {
+                    // Các trường rating chi tiết đúng với backend
+                    rating_ai_features: ratings.rating1,        // Tính năng AI Robot
+                    rating_ai_answer: ratings.rating2,          // Câu trả lời của AI Robot
+                    rating_ai_response_time: ratings.rating3,   // Thời gian phản hồi AI
+
+                    // Nếu muốn lưu cả điểm trung bình, có thể bật thêm field riêng trên backend
+                    // avg_rating: avgRating,
+
+                    customer_name: document.getElementById('ho_ten_fb').value.trim(),
+                    phone: document.getElementById('sdt_fb').value.trim(),
+                    // Backend đọc nội dung góp ý qua 'feedback' (hoặc 'comment' fallback trong service)
+                    feedback: document.getElementById('gop_y').value.trim()
+                };
+
+                const response = await fetch('/api/evaluation', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showThanksModal();
+
+                    document.getElementById('evaluationForm').reset();
+                    ratings = { rating1: 0, rating2: 0, rating3: 0 };
+                    
+                    // Reset tất cả các radio buttons
+                    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                        radio.checked = false;
+                    });
+                } else {
+                    throw new Error(result.message || 'Có lỗi xảy ra khi gửi đánh giá');
+                }
+            } catch (error) {
+                alert('Có lỗi xảy ra khi gửi đánh giá: ' + error.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        }
+
+        function goHome() {
+            window.location.href = '/voices';  // Về màn hình chat chính (start_new.html)
+        }
+
+        function goToChat() {
+            window.location.href = '/voices';
+        }
+
+    </script>
+    {% include 'modals/timeout_warning.html' %}
+    {% include 'modals/virtual_keyboard.html' %}
+    <script>
+        // Timeout warning system - đồng bộ với start_new.html
+        (function initEvaluationTimeoutWarning() {
+            const ACTIVITY_TIMEOUT = 60000; // 60 giây
+            const MODAL_TIMEOUT = 15000;    // 15 giây countdown
+
+            const timeoutModal = document.getElementById('timeout-modal');
+            const timeoutResetBtn = document.getElementById('timeout-reset-btn');
+            const timeoutCounterEl = document.getElementById('timeout-counter');
+
+            if (!timeoutModal || !timeoutCounterEl) {
+                console.warn('Timeout modal elements not found on evaluation page');
+                return;
+            }
+
+            let activityTimer;
+            let modalTimer;
+            let modalCountdown;
+
+            function showTimeoutModal() {
+                timeoutModal.removeAttribute('style');
+                timeoutModal.classList.remove('hidden');
+                timeoutModal.style.setProperty('display', 'flex', 'important');
+                timeoutModal.style.setProperty('visibility', 'visible', 'important');
+                timeoutModal.style.setProperty('opacity', '1', 'important');
+                timeoutModal.style.setProperty('z-index', '9999', 'important');
+                timeoutModal.classList.add('active');
+
+                let count = 15;
+                timeoutCounterEl.textContent = count;
+
+                modalCountdown = setInterval(() => {
+                    count -= 1;
+                    timeoutCounterEl.textContent = count;
+                    if (count <= 0) {
+                        clearInterval(modalCountdown);
+                        window.location.href = '/';
+                    }
+                }, 1000);
+
+                modalTimer = setTimeout(() => {
+                    window.location.href = '/';
+                }, MODAL_TIMEOUT);
+            }
+
+            function resetActivityTimer() {
+                clearTimeout(activityTimer);
+                clearTimeout(modalTimer);
+                clearInterval(modalCountdown);
+
+                timeoutModal.classList.remove('active');
+                timeoutModal.classList.add('hidden');
+                timeoutModal.style.display = 'none';
+
+                activityTimer = setTimeout(showTimeoutModal, ACTIVITY_TIMEOUT);
+            }
+
+            if (timeoutResetBtn) {
+                timeoutResetBtn.addEventListener('click', resetActivityTimer);
+            }
+
+            document.addEventListener('touchstart', () => {
+                if (!timeoutModal.classList.contains('active')) {
+                    resetActivityTimer();
+                }
+            }, { passive: true });
+
+            resetActivityTimer();
+        })();
+    </script>
+</body>
+</html>

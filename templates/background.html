@@ -1,0 +1,27 @@
+<style id="global-background-style">
+    body {
+        position: relative;
+        min-height: 100vh;
+        background-color: #050b2e;
+        overflow-x: hidden;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("/static/img/background1.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        opacity: 0.7;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .surface-overlay {
+        background-color: rgba(80, 80, 80, 0.9);
+        backdrop-filter: blur(8px);
+    }
+</style>
+

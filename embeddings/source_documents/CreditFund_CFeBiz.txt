@@ -1,0 +1,129 @@
+
+
+# CO-OPBANK CFEBIZ – GIEO KẾT NỐI, GẶT THÀNH CÔNG
+
+Co-opBank CFeBiz là kênh giao dịch số của Ngân hàng Hợp tác cho phép Quỹ tín dụng nhân dân và khách hàng tổ chức thực hiện giao dịch với thao tác đơn giản, mọi lúc, mọi nơi thông qua kết nối mạng.
+
+1. Đối tượng sử dụng:
+
+- Quỹ tín dụng nhân dân tham gia hệ thống chuyển tiền CF-eBank.
+
+- Khách hàng tổ chức.
+
+2. Tiện ích dịch vụ:
+
+- Ứng dụng Co-opBank CFeBiz áp dụng phương thức xác thực Soft OTP được tích hợp ngay trên ứng dụng, mang tới sự tiện lợi nhưng vẫn đảm bảo an toàn tối đa cho khách hàng.
+
+- Mô hình duyệt 02 cấp: giao dịch được thực hiện thông qua bước lập lệnh và bước duyệt lệnh đảm bảo an toàn, minh bạch và dễ dàng kiểm soát. Mô hình phân quyền bao gồm:
+
++ Cấp lập lệnh: được phép lập giao dịch dưới dạng chờ duyệt trong phạm vi được phân quyền.
+
++ Cấp duyệt lệnh: được phép duyệt giao dịch chờ duyệt trong phạm vi được phân quyền.
+
+3. Tính năng dịch vụ:
+
+- Chuyển tiền nội bộ cùng chủ
+
+- Chuyển tiền nội bộ khác chủ
+
+- Chuyển tiền nội bộ khác chủ theo lô
+
+- Chuyển tiền nhanh NAPAS 24/7 qua số tài khoản
+
+- Thanh toán hóa đơn: điện, nước, di động trả sau, điện thoại cố định, internet ADSL
+
+- Truy vấn thông tin tài khoản thanh toán/tài khoản tiết kiệm/tài khoản vay
+
+- Quản lý người dùng: Đổi mật khẩu đăng nhập; Quên Pin Soft OTP; Cài đặt/Hủy đăng nhập bằng Vân tay/FaceID
+
+- Tra cứu thông tin ATM, Chi nhánh/Phòng giao dịch
+
+- Các dịch vụ khác do Ngân hàng Hợp tác cung cấp theo từng thời kỳ
+
+4. Đăng ký dịch vụ:
+
+Điều kiện sử dụng
+
+- Khách hàng có tài khoản thanh toán đang hoạt động tại Ngân hàng Hợp tác
+
+- Khách hàng đã đăng ký và chấp thuận các điều kiện, điều khoản sử dụng dịch vụ Co-opBank CFeBiz của Ngân hàng Hợp tác
+
+- Khách hàng sử dụng ứng dụng Co-opBank CFeBiz trên thiết bị di động có hệ điều hành iOS phiên bản từ 12.0 trở lên hoặc hệ điều hành Android phiên bản từ 6.0 trở lên.
+
+Đăng ký sử dụng
+
+- Khách hàng là Quỹ tín dụng nhân dân có thể đăng ký tại Chi nhánh/Phòng giao dịch quản lý Quỹ tín dụng nhân dân
+
+- Khách hàng là tổ chức có thể đăng ký tại tất cả các điểm giao dịch của Ngân hàng Hợp tác.
+
+Cài đặt ứng dụng Co-opBank CFeBiz
+
+Bước 1: Truy cập kho ứng dụng App Store/Google Play
+
+Bước 2: Tìm kiếm từ khoá: CFeBiz; Co-opBank; Co-opBank CFeBiz; Co-op; Ngân hàng Hợp tác; Ngân hàng Hợp tác xã; COB
+
+Bước 3: Tải và cài đặt ứng dụng
+
+Hướng dẫn cài đặt, kích hoạt dịch vụ
+
+5. Biểu phí giao dịch dịch vụ Co-opBank CFeBiz:
+---
+
+# STT
+---
+
+# DỊCH VỤ CO-OPBANK CFEBIZ
+---
+
+# MỨC PHÍ (VNĐ)
+---
+
+# I
+
+Phi sử dụng dịch vụ
+
+1
+
+Phí đăng ký và kích hoạt dịch vụ
+
+Miễn phí
+
+2
+
+Phí duy trì dịch vụ
+
+Miễn phí
+---
+
+# II
+
+Phí giao dịch
+
+1
+
+Chuyển tiền nội bộ
+
+Miễn phí
+
+2
+
+Chuyển tiền nhanh 24/7
+
+Miễn phí
+
+3
+
+Thanh toán hóa đơn
+
+Miễn phí
+---
+
+# III
+
+Phí tra soát, khiếu nại
+
+Miễn phí
+
+Để biết thêm thông tin chi tiết, Quý khách hàng vui lòng liên hệ tổng đài 1900 54 55 54 hoặc chi nhánh/phòng giao dịch Co-opBank trên toàn quốc để được hỗ trợ.
+---
+

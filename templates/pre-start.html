@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Co-opBank - Chào mừng</title>
+<link rel="icon" type="image/jpeg" href="/static/img/006-Logo-PNG-FILE-NganHang-CoopBank.jpg">
+<link rel="shortcut icon" type="image/jpeg" href="/static/img/006-Logo-PNG-FILE-NganHang-CoopBank.jpg">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    body {
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+    #idle-screen {
+        width: 100%;
+        height: 100vh;
+        position: relative;
+        cursor: pointer;
+        background-size: cover;
+        background-position: center;
+        transition: background-image 1s ease-in-out;
+    }
+    #bg-video {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        top: 0;
+        left: 0;
+    }
+    #overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 1rem;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+    <div id="idle-screen" onclick="goToStart()">
+        <video id="bg-video" autoplay muted playsinline class="hidden"></video>
+        <div id="overlay">
+            <h2 class="text-white text-3xl md:text-4xl font-bold">Co-opBank Xin chào!</h2>
+            <p class="text-white text-lg md:text-xl opacity-90 mt-1">Chạm để bắt đầu</p>
+        </div>
+    </div>
+
+    <script>
+        async function loadSlideShow() {
+            try {
+                const res = await fetch('/api/slideshow');
+                const data = await res.json();
+                const files = data.images || [];
+                if (!files.length) return;
+
+                const idleScreen = document.getElementById('idle-screen');
+                const bgVideo = document.getElementById('bg-video');
+                let index = 0;
+
+                function showMedia() {
+                    const file = files[index];
+                    const isVideo = file.match(/\.(mp4|webm|ogg)$/i);
+
+                    if (isVideo) {
+                        bgVideo.src = file;
+                        bgVideo.classList.remove('hidden');
+                        idleScreen.style.backgroundImage = '';
+                        bgVideo.play().catch(() => {});
+                        bgVideo.onended = () => {
+                            index = (index + 1) % files.length;
+                            showMedia();
+                        };
+                    } else {
+                        bgVideo.pause();
+                        bgVideo.classList.add('hidden');
+                        idleScreen.style.backgroundImage = `url('${file}')`;
+                        idleScreen.style.backgroundSize = 'cover';
+                        idleScreen.style.backgroundPosition = 'center';
+
+                        setTimeout(() => {
+                            index = (index + 1) % files.length;
+                            showMedia();
+                        }, 5000);
+                    }
+                }
+
+                showMedia();
+            } catch (err) {
+                console.error('Không thể tải slideshow:', err);
+            }
+        }
+
+        // Gọi slideshow khi load trang
+        loadSlideShow();
+
+        // Chuyển trang khi click - đi thẳng vào start_new.html (chat interface)
+        function goToStart() {
+            try {
+                sessionStorage.removeItem('chatHistory');
+                sessionStorage.removeItem('CHAT_HISTORY_KEY');
+            } catch (error) {
+                console.warn('Cannot clear session storage before start:', error);
+            }
+            
+            window.location.href = '/voices';
+        }
+
+        // Tự động chuyển sau 30s nếu không tương tác
+        // let autoRedirectTimer = setTimeout(() => {
+        //     window.location.href = '/home';
+        // }, 30000);
+        // document.addEventListener('click', () => clearTimeout(autoRedirectTimer));
+        // document.addEventListener('keypress', () => clearTimeout(autoRedirectTimer));
+    </script>
+
+</body>
+</html>

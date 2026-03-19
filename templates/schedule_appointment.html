@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt hẹn lịch làm việc - Co-opBank</title>
+    <link rel="icon" type="image/jpeg" href="/static/img/006-Logo-PNG-FILE-NganHang-CoopBank.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="/static/img/006-Logo-PNG-FILE-NganHang-CoopBank.jpg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .robot-screen {
+            background-color: transparent;
+            backdrop-filter: none;
+        }
+        .brand-blue { background-color: #004a99; }
+        .brand-blue-text { color: #004a99; }
+        .brand-green { background-color: #009a49; }
+        .brand-green-text { color: #009a49; }
+        .required {
+            color: #e74c3c;
+        }
+        
+        /* Tăng cỡ chữ cho tất cả các phần tử */
+        header {
+            position: relative;
+        }
+        header button {
+            font-size: 1.5rem !important;
+            font-weight: bold !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        header h1 {
+            font-size: 1.5rem !important;
+            font-weight: bold;
+            text-align: center;
+            flex: 1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .text-lg {
+            font-size: 21px !important;
+        }
+        .text-sm {
+            font-size: 21px !important;
+        }
+        .text-base {
+            font-size: 19px !important;
+        }
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="date"],
+        input[type="time"],
+        select,
+        textarea {
+            font-size: 19px !important;
+        }
+        /* Đồng bộ chiều cao các dropdown với ô input bên cạnh */
+        #workUnit,
+        #appointmentTime {
+            height: 3rem;
+        }
+        button {
+            font-size: 21px !important;
+        }
+        
+        /* Thêm viền đen cho text trắng không nằm trong box */
+        main label,
+        main p,
+        main .text-gray-700,
+        main .text-gray-800,
+        main .text-gray-600,
+        main .text-gray-500 {
+            color: #ffffff !important;
+            text-shadow: 
+                -0.5px -0.5px 0 #000000,
+                0.5px -0.5px 0 #000000,
+                -0.5px 0.5px 0 #000000,
+                0.5px 0.5px 0 #000000;
+        }
+        
+        /* Loại trừ text trong các box có background trắng */
+        header label,
+        header p,
+        input,
+        textarea,
+        select,
+        .bg-white label,
+        .bg-white p,
+        .bg-white .text-gray-700,
+        .bg-white .text-gray-800,
+        .required {
+            text-shadow: none !important;
+        }
+
+        /* Timeout warning modal helper */
+        #timeout-modal {
+            z-index: 9999 !important;
+            position: fixed !important;
+        }
+
+        #timeout-modal.hidden {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+        }
+
+        #timeout-modal.active:not(.hidden) {
+            display: flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+    </style>
+    {% include 'background.html' %}
+</head>
+<body class="surface-overlay min-h-screen m-0 p-0 overflow-hidden">
+    <div class="robot-screen w-full h-screen flex flex-col">
+        <!-- Header -->
+        <header class="p-3 bg-white shadow-md flex items-center justify-center relative">
+            <button onclick="goHome()" class="text-2xl brand-blue-text px-2 mr-3 hover:opacity-70 transition-opacity absolute left-3">← Quay Lại</button>
+            <h1 class="text-xl font-bold brand-blue-text text-center flex-1">Đặt lịch làm việc</h1>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-4 overflow-y-auto">
+            <form id="appointmentForm" method="POST" action="/api/schedule" class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-2 gap-x-4 gap-y-3">
+                    <!-- Row 1 -->
+                    <div>
+                        <label for="fullName" class="text-sm font-medium text-gray-700 block mb-1">Họ và tên <span class="required">*</span></label>
+                        <input type="text" id="fullName" name="fullName" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500">
+                </div>
+                    <div>
+                        <label for="phone" class="text-sm font-medium text-gray-700 block mb-1">Số điện thoại <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500">
+            </div>
+
+                    <!-- Row 2 -->
+                    <div>
+                        <label for="workUnit" class="text-sm font-medium text-gray-700 block mb-1">Đơn vị đăng ký làm việc <span class="required">*</span></label>
+                        <select id="workUnit" name="workUnit" required class="w-full p-2 border border-gray-300 rounded-lg bg-white focus:ring-emerald-500 focus:border-emerald-500">
+                            <option value="">-- Chọn đơn vị --</option>
+                            <option value="ban-dang-doan">Ban Đảng Đoàn</option>
+                            <option value="ban-kiem-soat">Ban kiểm soát</option>
+                            <option value="ban-nguon-von-thi-truong-tai-chinh">Ban Nguồn vốn và Thị trường tài chính</option>
+                            <option value="ban-phap-che-kiem-soat-tuan-thu">Ban Pháp chế và Kiểm soát tuân thủ</option>
+                            <option value="ban-quan-ly-rui-ro">Ban Quản lý rủi ro</option>
+                            <option value="ban-tai-co-cau-chien-luoc-phat-trien">Ban Tái cơ cấu và Chiến lược phát triển</option>
+                            <option value="ban-tai-chinh-ke-toan">Ban Tài chính Kế toán</option>
+                            <option value="ban-thu-ky-doi-ngoai-truyen-thong-thuong-hieu">Ban Thư ký - Đối ngoại và Truyền thông - Thương hiệu</option>
+                            <option value="ban-tong-giam-doc">Ban Tổng giám đốc</option>
+                            <option value="hoi-dong-quan-tri">Hội Đồng Quản Trị</option>
+                            <option value="khoi-khach-hang-dn-cn">Khối Khách hàng DN&CN</option>
+                            <option value="khoi-nhan-su-dao-tao">Khối Nhân sự và Đào tạo</option>
+                            <option value="khoi-qtdnd-thanh-vien">Khối QTDND Thành viên</option>
+                            <option value="phong-kiem-toan-noi-bo">Phòng Kiểm toán nội bộ</option>
+                            <option value="phong-quan-ly-tai-san-xay-dung-co-ban">Phòng Quản lý tài sản & Xây dựng cơ bản</option>
+                            <option value="phong-thanh-toan">Phòng Thanh toán</option>
+                            <option value="trung-tam-cong-nghe-thong-tin">Trung tâm Công nghệ thông tin</option>
+                            <option value="trung-tam-the-dich-vu-ngan-hang-so">Trung tâm Thẻ và Dịch vụ Ngân hàng Số</option>
+                            <option value="van-phong">Văn phòng</option>
+                            <option value="khac">Khác</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="staffName" class="text-sm font-medium text-gray-700 block mb-1">Tên cán bộ</label>
+                        <input type="text" id="staffName" name="staffName" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+                    
+                    <!-- Row 3 -->
+                    <div>
+                        <label for="appointmentDate" class="text-sm font-medium text-gray-700 block mb-1">Ngày hẹn <span class="required">*</span></label>
+                        <input type="date" id="appointmentDate" name="appointmentDate" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label for="appointmentTime" class="text-sm font-medium text-gray-700 block mb-1">Giờ hẹn <span class="required">*</span></label>
+                        <select id="appointmentTime" name="appointmentTime" required class="w-full p-2 border border-gray-300 rounded-lg bg-white focus:ring-emerald-500 focus:border-emerald-500">
+                            <option value="">-- Chọn giờ --</option>
+                        </select>
+                    </div>
+
+                    <!-- Row 4: Notes (full width) -->
+                    <div class="col-span-2">
+                        <label for="notes" class="text-sm font-medium text-gray-700 block mb-1">Ghi chú thêm</label>
+                        <textarea id="notes" name="notes" rows="3" placeholder="Mô tả chi tiết nhu cầu của bạn hoặc câu hỏi cần tư vấn..." class="w-full p-2 border border-gray-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500"></textarea>
+                </div>
+            </div>
+
+                <!-- Buttons -->
+                <div class="flex gap-3 mt-4">
+                    <button type="button" onclick="goToChat()" class="flex-1 brand-blue text-white py-3 rounded-lg font-semibold text-lg shadow hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                    <i class="fas fa-robot"></i> Trò chuyện AI
+                </button>
+                    <button type="submit" id="submitBtn" class="flex-1 brand-green text-white py-3 rounded-lg font-semibold text-lg shadow hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+                    <i class="fas fa-calendar-plus"></i> Xác nhận lịch hẹn
+                </button>
+            </div>
+        </form>
+        </main>
+    </div>
+
+    <script>
+        let workUnitsData = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointmentDate').setAttribute('min', today);
+
+            const maxDate = new Date();
+            maxDate.setDate(maxDate.getDate() + 30);
+            document.getElementById('appointmentDate').setAttribute('max', maxDate.toISOString().split('T')[0]);
+
+            populateTimeDropdown();
+            loadWorkUnits();
+        });
+
+        async function loadWorkUnits() {
+            try {
+                const response = await fetch('/api/work-units');
+                const result = await response.json();
+
+                if (result.success && result.data) {
+                    workUnitsData = result.data;
+                    populateWorkUnitDropdown();
+                } else {
+
+                }
+            } catch (error) {
+
+            }
+        }
+
+        function populateWorkUnitDropdown() {
+            const workUnitSelect = document.getElementById('workUnit');
+
+            // Giữ lại các option mặc định đã có trong HTML
+            const defaultOptions = workUnitSelect.innerHTML;
+
+            // Nếu có dữ liệu từ API, thêm vào sau các option mặc định
+            if (workUnitsData && workUnitsData.length > 0) {
+                workUnitsData.forEach(workUnit => {
+                    // Kiểm tra xem option đã tồn tại chưa
+                    const existingOption = Array.from(workUnitSelect.options).find(
+                        opt => opt.value === workUnit.id || opt.textContent === workUnit.unit_name
+                    );
+                    
+                    if (!existingOption) {
+                        const option = document.createElement('option');
+                        option.value = workUnit.id;
+                        option.textContent = workUnit.unit_name;
+                        workUnitSelect.appendChild(option);
+                    }
+                });
+            }
+        }
+
+        function populateTimeDropdown() {
+            const timeSelect = document.getElementById('appointmentTime');
+            
+            timeSelect.innerHTML = '<option value="">-- Chọn giờ --</option>';
+            
+            // Tạo các giờ từ 9:00 đến 17:30, mỗi 30 phút, bỏ qua giờ nghỉ trưa (12:00, 12:30, 13:00)
+            const times = [];
+            const skipTimes = ['12:00', '12:30', '13:00']; // Giờ nghỉ trưa
+            
+            for (let hour = 9; hour <= 17; hour++) {
+                if (hour === 17) {
+                    // Chỉ thêm 17:00 và 17:30
+                    times.push('17:00');
+                    times.push('17:30');
+                } else {
+                    const time00 = `${hour.toString().padStart(2, '0')}:00`;
+                    const time30 = `${hour.toString().padStart(2, '0')}:30`;
+                    
+                    // Bỏ qua giờ nghỉ trưa
+                    if (!skipTimes.includes(time00)) {
+                        times.push(time00);
+                    }
+                    if (!skipTimes.includes(time30)) {
+                        times.push(time30);
+                    }
+                }
+            }
+            
+            times.forEach(time => {
+                const option = document.createElement('option');
+                option.value = time;
+                option.textContent = time;
+                timeSelect.appendChild(option);
+            });
+        }
+
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+
+            if (!data.fullName || !data.phone || !data.appointmentDate || !data.appointmentTime || !data.workUnit) {
+                alert('Vui lòng điền đầy đủ thông tin bắt buộc!');
+                return;
+            }
+
+            const phoneRegex = /^[0-9]{10,11}$/;
+            if (!phoneRegex.test(data.phone.replace(/\s/g, ''))) {
+                alert('Số điện thoại không hợp lệ!');
+                return;
+            }
+
+            const selectedDate = new Date(data.appointmentDate);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            if (selectedDate < today) {
+                alert('Ngày hẹn không thể là ngày trong quá khứ!');
+                return;
+            }
+
+            // Không cần kiểm tra time range vì đã giới hạn trong dropdown
+
+            const appointmentData = {
+                appointmentDate: data.appointmentDate,
+                appointmentTime: data.appointmentTime,
+                fullName: data.fullName,
+                phone: data.phone,
+                workUnit: data.workUnit,
+                staffName: data.staffName || '',
+                notes: data.notes || ''
+            };
+
+            submitAppointment(appointmentData, this);
+        });
+
+        async function submitAppointment(appointmentData, formElement) {
+            let result = null;
+            try {
+                const submitBtn = document.getElementById('submitBtn');
+                const originalText = submitBtn.innerHTML;
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang xử lý...';
+
+                const formData = new FormData();
+
+                formData.append('appointmentDate', appointmentData.appointmentDate);
+                formData.append('appointmentTime', appointmentData.appointmentTime);
+                formData.append('fullName', appointmentData.fullName);
+                formData.append('phone', appointmentData.phone);
+                formData.append('workUnit', appointmentData.workUnit);
+                formData.append('staffName', appointmentData.staffName);
+                formData.append('notes', appointmentData.notes);
+
+                const response = await fetch('/api/schedule', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                result = await response.json();
+
+                if (result.success) {
+
+                    showThanksModal();
+                } else {
+
+                    alert('Có lỗi xảy ra: ' + result.message);
+                }
+            } catch (error) {
+
+                alert('Có lỗi xảy ra khi đặt lịch hẹn. Vui lòng thử lại!');
+            } finally {
+
+                if (!result || !result.success) {
+                    const submitBtn = document.getElementById('submitBtn');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-calendar-plus"></i> Xác nhận lịch hẹn';
+                }
+            }
+        }
+
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 10) {
+                value = value.substring(0, 11);
+            }
+            e.target.value = value;
+        });
+
+        function goHome() {
+            window.location.href = '/voices';  // Về màn hình chat chính (start_new.html)
+        }
+
+        function goToChat() {
+            window.location.href = '/voices';
+        }
+
+        // Auto-show calendar when clicking on date input
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('appointmentDate');
+            
+            // Show calendar picker immediately when clicking on the date input
+            dateInput.addEventListener('click', function(e) {
+                // Trigger the native date picker
+                this.showPicker();
+            });
+            
+            // Also show picker on focus
+            dateInput.addEventListener('focus', function() {
+                this.showPicker();
+            });
+        });
+
+    </script>
+
+    {% include 'modals/thanks_schedule.html' %}
+    {% include 'modals/timeout_warning.html' %}
+    {% include 'modals/virtual_keyboard.html' %}
+    <script>
+        // Timeout warning system - đồng bộ với start_new.html
+        (function initScheduleTimeoutWarning() {
+            const ACTIVITY_TIMEOUT = 60000; // 60 giây
+            const MODAL_TIMEOUT = 15000;    // 15 giây countdown
+
+            const timeoutModal = document.getElementById('timeout-modal');
+            const timeoutResetBtn = document.getElementById('timeout-reset-btn');
+            const timeoutCounterEl = document.getElementById('timeout-counter');
+
+            if (!timeoutModal || !timeoutCounterEl) {
+                console.warn('Timeout modal elements not found on schedule page');
+                return;
+            }
+
+            let activityTimer;
+            let modalTimer;
+            let modalCountdown;
+
+            function showTimeoutModal() {
+                timeoutModal.removeAttribute('style');
+                timeoutModal.classList.remove('hidden');
+                timeoutModal.style.setProperty('display', 'flex', 'important');
+                timeoutModal.style.setProperty('visibility', 'visible', 'important');
+                timeoutModal.style.setProperty('opacity', '1', 'important');
+                timeoutModal.style.setProperty('z-index', '9999', 'important');
+                timeoutModal.classList.add('active');
+
+                let count = 15;
+                timeoutCounterEl.textContent = count;
+
+                modalCountdown = setInterval(() => {
+                    count -= 1;
+                    timeoutCounterEl.textContent = count;
+                    if (count <= 0) {
+                        clearInterval(modalCountdown);
+                        window.location.href = '/';
+                    }
+                }, 1000);
+
+                modalTimer = setTimeout(() => {
+                    window.location.href = '/';
+                }, MODAL_TIMEOUT);
+            }
+
+            function resetActivityTimer() {
+                clearTimeout(activityTimer);
+                clearTimeout(modalTimer);
+                clearInterval(modalCountdown);
+
+                timeoutModal.classList.remove('active');
+                timeoutModal.classList.add('hidden');
+                timeoutModal.style.display = 'none';
+
+                activityTimer = setTimeout(showTimeoutModal, ACTIVITY_TIMEOUT);
+            }
+
+            if (timeoutResetBtn) {
+                timeoutResetBtn.addEventListener('click', resetActivityTimer);
+            }
+
+            document.addEventListener('touchstart', () => {
+                if (!timeoutModal.classList.contains('active')) {
+                    resetActivityTimer();
+                }
+            }, { passive: true });
+
+            resetActivityTimer();
+        })();
+    </script>
+</body>
+</html>

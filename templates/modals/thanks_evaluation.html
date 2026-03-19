@@ -1,0 +1,172 @@
+<div id="thanksModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; background-color: rgba(0,0,0,0.7); backdrop-filter: blur(5px);">
+    <div class="modal-content" style="background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.98) 100%); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 40px 30px; border: 2px solid rgba(0, 74, 153, 0.3); width: 85%; max-width: 550px; border-radius: 20px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(0, 74, 153, 0.2); animation: slideIn 0.5s ease-out; backdrop-filter: blur(10px);">
+        <span class="close-button" style="color: #666; float: right; font-size: 32px; font-weight: bold; cursor: pointer; transition: all 0.3s ease; line-height: 1;">&times;</span>
+        
+        <!-- Emoji container với animation -->
+        <div class="emoji-container" style="position: relative; margin-bottom: 1.5rem; height: 140px; display: flex; align-items: center; justify-content: center;">
+            <div class="emoji-main" style="font-size: 100px; display: inline-block; animation: bounceIn 0.8s ease-out, pulse 2s ease-in-out infinite 1s; filter: drop-shadow(0 4px 8px rgba(0, 74, 153, 0.3));">🎉</div>
+            <div class="emoji-sparkles" style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100%; height: 100%; pointer-events: none;">
+                <span class="sparkle sparkle-1" style="position: absolute; font-size: 30px; top: 20%; left: 20%; animation: sparkle1 2s ease-in-out infinite;">✨</span>
+                <span class="sparkle sparkle-2" style="position: absolute; font-size: 25px; top: 10%; right: 25%; animation: sparkle2 2s ease-in-out infinite 0.3s;">⭐</span>
+                <span class="sparkle sparkle-3" style="position: absolute; font-size: 28px; bottom: 15%; left: 30%; animation: sparkle3 2s ease-in-out infinite 0.6s;">💫</span>
+                <span class="sparkle sparkle-4" style="position: absolute; font-size: 24px; bottom: 20%; right: 20%; animation: sparkle4 2s ease-in-out infinite 0.9s;">✅</span>
+            </div>
+        </div>
+        
+        <h2 style="color: #004a99; margin-bottom: 1rem; font-size: 32px; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">Cảm ơn bạn đã gửi đánh giá!</h2>
+        <p style="color: #555; margin-bottom: 2rem; font-size: 20px; line-height: 1.6;">Ý kiến của bạn rất quan trọng với chúng tôi.</p>
+        <button id="closeModalBtn" class="btn" style="background: linear-gradient(135deg, #009a49 0%, #00b855 100%); color: white; padding: 16px 35px; border: none; border-radius: 8px; font-size: 20px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; width: 100%; box-shadow: 0 4px 15px rgba(0, 154, 73, 0.3);">
+            Đóng
+        </button>
+    </div>
+</div>
+
+<style>
+@keyframes slideIn {
+    from {
+        transform: translate(-50%, -60%);
+        opacity: 0;
+    }
+    to {
+        transform: translate(-50%, -50%);
+        opacity: 1;
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes sparkle1 {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1) rotate(180deg);
+    }
+}
+
+@keyframes sparkle2 {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1) rotate(-180deg);
+    }
+}
+
+@keyframes sparkle3 {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1) rotate(180deg);
+    }
+}
+
+@keyframes sparkle4 {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1) rotate(-180deg);
+    }
+}
+
+.close-button:hover {
+    color: #004a99;
+    transform: rotate(90deg);
+}
+
+#closeModalBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 154, 73, 0.5);
+    background: linear-gradient(135deg, #00b855 0%, #009a49 100%);
+}
+
+.emoji-container {
+    filter: drop-shadow(0 4px 8px rgba(0, 74, 153, 0.2));
+}
+</style>
+
+<script>
+let autoRedirectTimer = null;
+
+function navigate(url) {
+    window.location.href = url;
+}
+
+function showThanksModal() {
+    document.getElementById('thanksModal').style.display = 'block';
+    
+    // Auto-redirect về màn hình chat chính sau 10s
+    if (autoRedirectTimer) {
+        clearTimeout(autoRedirectTimer);
+    }
+    autoRedirectTimer = setTimeout(() => {
+        hideThanksModal(false);
+        navigate('/voices');  // Về màn hình chat chính (start_new.html)
+    }, 10000);
+}
+
+function hideThanksModal(shouldRedirect = true) {
+    // Clear timer nếu modal đóng sớm
+    if (autoRedirectTimer) {
+        clearTimeout(autoRedirectTimer);
+        autoRedirectTimer = null;
+    }
+    if (shouldRedirect) {
+        navigate('/voices');  // Về màn hình chat chính (start_new.html)
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const closeButton = document.querySelector('.close-button');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modal = document.getElementById('thanksModal');
+
+    if (closeButton) {
+        closeButton.onclick = hideThanksModal;
+    }
+
+    if (closeModalBtn) {
+        closeModalBtn.onclick = hideThanksModal;
+    }
+
+    window.onclick = function(event) {
+        if (event.target === modal) {
+            hideThanksModal();
+        }
+    }
+});
+</script>

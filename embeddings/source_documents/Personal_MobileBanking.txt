@@ -1,0 +1,337 @@
+
+# CO-OPBANK MOBILE BANKING - NGÂN HÀNG TRONG TẦM TAY
+
+Co-opBank Mobile Banking là dịch vụ ngân hàng trên ứng dụng điện thoại
+
+di động do Ngân hàng Hợp tác cung cấp dành cho khách hàng cá nhân Ngân
+
+hàng Hợp tác và khách hàng là thành viên Quỹ tín dụng nhân dân, cho
+
+phép khách hàng thực hiện giao dịch với thao tác đơn giản, mọi lúc, mọi
+
+nơi thông qua kết nối mạng.
+---
+
+# I. TIỆN ÍCH DỊCH VỤ
+
+· Thực hiện giao dịch với Ngân hàng mọi lúc, mọi nơi;
+
+· An toàn, bảo mật, tiết kiệm chi phí và thời gian giao dịch;
+
+· Quản lý tài khoản dễ dàng, thuận tiện;
+
+· Giao diện thân thiện - hiện đại;
+
+· Ưu đãi phí: miễn các loại phí sử dụng dịch vụ; phí giao dịch; phí tra
+
+soát, khiếu nại.
+---
+
+# II. TÍNH NĂNG DỊCH VỤ
+
+Cụm tính năng Chuyển tiền
+
+· Chuyển tiền trong Ngân hàng Hợp tác qua Số tài khoản/Số thẻ/Số điện
+
+thoại;
+
+· Chuyển tiền liên ngân hàng 24/7 qua Số tài khoản/Số thẻ;
+
+· Chuyển tiền đến người nhận bằng Giấy tờ tùy thân;
+
+· Cài đặt hạn mức chuyển tiền.
+
+Cụm tính năng Nạp tiền/Thanh toán hóa đơn
+
+· Nạp tiền điện thoại: trực tiếp cho chính mình và những người thân mọi
+
+lúc, mọi nơi với nhiều mệnh giá khác nhau từ 10.000VNĐ - 500.000 VNĐ,
+
+hỗ trợ cho tất cả các mạng viễn thông trên thị trường;
+
+· Thanh toán các loại hóa đơn tiền điện, tiền nước, cước viễn thông,
+
+cước internet, cước truyền hình cáp…;
+
+· Thanh toán vé máy bay Vntichket/Jetstar/Vietnam Airline;
+
+· Thanh toán học phí;
+
+· Nạp tiền vào tài khoản giao thông VETC.
+
+Tính năng QRPAY - Phương thức thanh toán hiện đại nhất
+
+· Quét mã QR của điểm bán/ Đưa mã VNPAY - QR cho điểm bán để thực hiện
+
+quét, xác thực giao dịch và thanh toán đơn hàng ngay rên ứng dụng;
+
+· Thanh toán không tiền mặt tại hơn 120.000 điểm chấp nhận thanh toán
+
+VNPAY - QR trên toàn quốc phủ khắp các lĩnh vực như nhà hàng, siêu thị,
+
+mỹ phẩm và làm đẹp, các hãng taxi, hãng hàng không…
+
+Cụm tính năng Đặt vé máy bay, Đặt vé xem phim
+
+· Đặt vé máy bay: cung cấp đầy đủ chuyến bay từ hơn 30 hãng hàng không
+
+trong nước và quốc tế, ứng dụng tự đề xuất các chuyến bay với đầy đủ
+
+mức giá và các thông tin cần thiết giúp khách hàng dễ dàng so sánh và
+
+lựa chọn;
+
+· Đặt vé xem phim: thỏa sức đặt vé xem các bộ phim bom tấn tại hàng
+
+trăm rạp chiếu phim trên khắp cả nước.
+
+Cụm tính năng Quản lý tài khoản
+
+· Truy vấn thông tin tài khoản bao gồm Tài khoản thành toán, Tài khoản
+
+tiết kiệm, Tài khoản vay mở tại Ngân hàng Hợp tác;
+
+· Tra cứu lịch sử giao dịch tài khoản;
+
+· Báo cáo giao dịch thực hiện trên ứng dụng;
+
+· Nhận thông báo biến động số dư tài khoản thanh toán ngay trên ứng
+
+dụng.
+
+---
+
+# III. ĐĂNG KÝ DỊCH VỤ
+
+Điều kiện sử dụng
+
+· Có tài khoản thanh toán tại Ngân hàng Hợp tác;
+
+· Thiết bị di động hệ điều hành IOS phiên bản từ 10.0 trở lên hoặc hệ
+
+điều hành Android phiên bản từ 4.0 trở lên.
+
+Đăng ký dịch vụ
+
+· Hồ sơ đăng ký: CMND/Hộ chiếu/CCCD còn hiệu lực.
+
+· Tải và cài đặt ứng dụng: truy cập kho ứng dụng AppStore/CHPlay, tìm
+
+kiếm từ khóa: Co-opBank, Co-op, Co-opBank Mobile Banking, Ngân hàng Hợp
+
+tác xã Việt Nam, Ngân hàng Hợp tác.
+
+· Đăng ký tại tất cả các điểm giao dịch của Ngân hàng Hợp tác.
+
+Hướng dẫn cài đặt, kích hoạt dịch vụ:
+---
+
+# IV.Biểu phí và hạn mức dịch vụ Co-opBank Mobile Banking
+---
+
+# BIẾU PHÍ GIAO DỊCH DỊCH VỤ CO-OPBANK MOBILE BANKING
+---
+
+# STT
+
+Dịch vụ Co-opBank Mobile Banking
+
+Mức phí
+---
+
+# I
+
+Phí sử dụng dịch vụ
+
+1
+
+Phí đăng ký và kích hoạt dịch vụ
+
+Miễn phí
+
+2
+
+Phí duy trì dịch vụ
+
+Miễn phí
+---
+
+# II
+
+Phí giao dịch
+
+1
+
+Chuyển tiền nội bộ
+
+Miễn phí
+
+2
+
+Chuyển tiền nhanh 24/7
+
+Miễn phí
+
+3
+
+Chuyển tiền qua Giấy tờ tùy thân
+
+Miễn phí
+
+4
+
+Nạp tiền điện thoại
+
+Miễn phí
+
+5
+
+Thanh toán hóa đơn
+
+Miễn phí
+---
+
+# III
+
+Phí tra soát, khiếu nại
+
+Miễn phí
+---
+
+# HẠN MỨC GIAO DỊCH DỊCH VỤ CO-OPBANK MOBILE BANKING
+---
+
+# STT
+
+Dịch vụ
+
+Khách hàng cá nhân
+
+Số tiền tối thiểu/ GD
+
+Số lần tối đa /ngày
+
+Gói cơ bản
+
+Gói VIP
+
+(số dư bình quân tháng > 4 triệu VNĐ)
+
+Số tiền tối đa/GD
+
+Số tiền tối đa/ngày
+
+Số tiền tối đa/GD
+
+Số tiền tối đa/ngày
+---
+
+# I
+
+Chuyển tiền nội bộ
+
+1
+
+Chuyển tiền nội bộ cùng chủ
+
+499,999,999
+
+1,000,000,000
+
+499,999,999
+
+3,000,000,000
+
+1,000
+
+1,000
+
+2
+
+Chuyển tiền nội bộ khác chủ
+
+499,999,999
+
+1,000,000,000
+
+499,999,999
+
+3,000,000,000
+
+1,000
+
+1,000
+
+3
+
+Chuyển tiền qua GTTT
+
+499,999,999
+
+1,000,000,000
+
+499,999,999
+
+3,000,000,000
+
+10,000
+
+1,000
+---
+
+# II
+
+Chuyển tiền liên ngân hàng 24/7
+
+499,999,999
+
+1,000,000,000
+
+499,999,999
+
+3,000,000,000
+
+10,000
+
+1,000
+---
+
+# III
+
+Thanh toán hóa đơn
+
+1
+
+Nạp tiền điện thoại
+
+500,000
+
+2,000,000
+
+500,000
+
+50,000,000
+
+1,000
+
+1,000
+
+2
+
+Thanh toán hóa đơn
+
+50,000,000
+
+200,000,000
+
+100,000,000
+
+300,000,000
+
+1,000
+
+1,000
+
+Mọi thắc mắc vui lòng liên hệ hotline: 1900 54 55 54
+---
+
