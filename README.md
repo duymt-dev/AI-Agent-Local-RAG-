@@ -80,7 +80,3 @@ Bambo provides several endpoints to check system status:
 - `GET /api/config`: Check the current configuration.
 - `GET /api/slideshow`: List of currently displayed images.
 - `GET /debug-config`: Detailed information for debugging purposes.
-
-## 📝 License
-
-Copyright belongs to Co-opBank. Please do not copy or distribute without permission.
